@@ -29,10 +29,9 @@
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeToggleLabel: document.getElementById("themeToggleLabel"),
 
-    // Mobile Overview 2-Kolom <-> Zoom-In Fokus Soal
+    // Mobile Mode Daftar Soal (2-Kolom) <-> Mode Fokus Soal (1-Kolom)
     zoomStage: document.getElementById("zoomStage"),
     questionCard: document.getElementById("questionCard"),
-    overviewTapHint: document.getElementById("overviewTapHint"),
     mobilePaketLabel: document.getElementById("mobilePaketLabel"),
     mobileProgressText: document.getElementById("mobileProgressText"),
     openDrawerBtn: document.getElementById("openDrawerBtn"),
@@ -236,6 +235,7 @@
   let constellationLinks = [];
   let meteors = [];
   let auroraTime = 0;
+  let pauseSkyUntil = 0;
 
   function applyTheme(theme) {
     const validTheme = theme === "cosmos-light" ? "cosmos-light" : "cosmos-dark";
@@ -265,8 +265,11 @@
     }
 
     function createStarfield() {
+      const isMobileScreen = window.innerWidth < 768;
       const area = window.innerWidth * window.innerHeight;
-      const count = Math.min(240, Math.max(110, Math.floor(area / 7200)));
+      const count = isMobileScreen
+        ? Math.min(95, Math.max(55, Math.floor(area / 8500)))
+        : Math.min(220, Math.max(110, Math.floor(area / 7800)));
       const hues = [
         { dark: "255, 255, 255", light: "67, 56, 202" },   // Pure Starlight / Deep Indigo
         { dark: "103, 232, 249", light: "2, 132, 199" },   // Cyan Giant
@@ -419,7 +422,8 @@
         ctx.globalCompositeOperation = "lighter";
       }
 
-      const step = Math.max(12, Math.floor(canvas.width / 82));
+      const stripDivisor = window.innerWidth < 768 ? 26 : 46;
+      const step = Math.max(18, Math.floor(canvas.width / stripDivisor));
       for (let r = 0; r < ribbons.length; r++) {
         const rb = ribbons[r];
         const curtainH = Math.max(180, canvas.height * rb.heightRatio);
@@ -588,7 +592,12 @@
       }
     }
 
-    function drawFrame() {
+    function drawFrame(now) {
+      if (now && now < pauseSkyUntil) {
+        window.requestAnimationFrame(drawFrame);
+        return;
+      }
+
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       const isDark = dom.html.getAttribute("data-theme") !== "cosmos-light";
       auroraTime += 0.022;
@@ -749,9 +758,6 @@
         saveState();
         renderQuestionArea();
         renderQuestionGrid();
-        if (isMobileOverview) {
-          exitMobileOverview(true);
-        }
       });
 
       dom.questionGrid.appendChild(btn);
@@ -1031,7 +1037,7 @@
     renderQuestionArea();
     renderQuestionGrid();
     if (dom.questionCard && !isMobileOverview) {
-      dom.questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      dom.questionCard.scrollIntoView({ behavior: "auto", block: "start" });
     }
   }
 
@@ -1149,18 +1155,19 @@
     }
 
     renderAll();
-    if (isMobileOverview) {
-      exitMobileOverview(false);
-    }
     dom.resultModal.hidden = false;
   }
 
   /* ==========================================================================
-     Mode Mobile Overview 2-Kolom (Seperti Foto Kedua) <-> Zoom-In Fokus Soal
+     Mode Tetap Mobile: Mode Daftar Soal (2-Kolom) <-> Mode Fokus Soal (1-Kolom)
+     Dioptimalkan tanpa forced-reflow & tanpa smooth-scroll saat ganti mode
      ========================================================================== */
 
   const OVERVIEW_STAGE_WIDTH = 920;
+  const MOBILE_VIEW_STORAGE_KEY = "metopen_quiz_mobile_view_mode";
   let isMobileOverview = false;
+  const supportsCssZoom =
+    typeof CSS === "undefined" || !CSS.supports || CSS.supports("zoom", "0.5");
 
   const GRID_ICON_SVG = `
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1181,40 +1188,23 @@
   `;
 
   function updateMobileOverviewScale() {
-    if (!dom.zoomStage) return;
-
-    if (!isMobileOverview || window.innerWidth >= 768) {
-      dom.zoomStage.style.zoom = "";
-      dom.zoomStage.style.transform = "";
-      dom.zoomStage.style.marginBottom = "";
-      return;
-    }
-
     const vw = document.documentElement.clientWidth || window.innerWidth;
     const scale = Math.min(1, vw / OVERVIEW_STAGE_WIDTH);
+    dom.html.style.setProperty("--overview-zoom", scale.toFixed(4));
 
-    const supportsZoom = typeof CSS === "undefined" || !CSS.supports || CSS.supports("zoom", "0.5");
-    if (supportsZoom) {
-      dom.zoomStage.style.transform = "";
-      dom.zoomStage.style.marginBottom = "";
-      dom.zoomStage.style.zoom = scale.toFixed(4);
-      // Koreksi ulang jika lebar viewport berubah setelah scrollbar menyesuaikan
-      const vwAfter = document.documentElement.clientWidth || window.innerWidth;
-      if (vwAfter !== vw) {
-        dom.zoomStage.style.zoom = Math.min(1, vwAfter / OVERVIEW_STAGE_WIDTH).toFixed(4);
+    if (!supportsCssZoom && dom.zoomStage) {
+      if (isMobileOverview && window.innerWidth < 768) {
+        dom.zoomStage.style.transform = `scale(${scale.toFixed(4)})`;
+        const rawHeight = dom.zoomStage.offsetHeight;
+        dom.zoomStage.style.marginBottom = `${Math.round(rawHeight * (scale - 1))}px`;
+      } else {
+        dom.zoomStage.style.transform = "";
+        dom.zoomStage.style.marginBottom = "";
       }
-    } else {
-      dom.zoomStage.style.zoom = "";
-      dom.zoomStage.style.transform = `scale(${scale.toFixed(4)})`;
-      const rawHeight = dom.zoomStage.offsetHeight;
-      dom.zoomStage.style.marginBottom = `${Math.round(rawHeight * (scale - 1))}px`;
     }
   }
 
   function syncOverviewButtons() {
-    if (dom.overviewTapHint) {
-      dom.overviewTapHint.hidden = !isMobileOverview;
-    }
     if (dom.openDrawerBtn) {
       dom.openDrawerBtn.setAttribute("aria-expanded", isMobileOverview ? "true" : "false");
     }
@@ -1226,33 +1216,38 @@
     }
   }
 
-  function enterMobileOverview() {
-    if (window.innerWidth >= 768) return;
-    isMobileOverview = true;
-    document.body.classList.add("is-mobile-overview");
-    syncOverviewButtons();
-    updateMobileOverviewScale();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
+  function setMobileViewMode(enableOverview, persist = true) {
+    if (window.innerWidth >= 768) {
+      enableOverview = false;
+    }
 
-  function exitMobileOverview(scrollToQuestion = true) {
-    isMobileOverview = false;
-    document.body.classList.remove("is-mobile-overview");
-    syncOverviewButtons();
-    updateMobileOverviewScale();
+    // Jeda kanvas 160ms agar 100% GPU dipakai untuk transisi tata letak yang instan & mulus
+    pauseSkyUntil = performance.now() + 160;
+    isMobileOverview = Boolean(enableOverview);
 
-    if (scrollToQuestion && dom.questionCard) {
-      window.requestAnimationFrame(() => {
-        dom.questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
+    document.body.classList.toggle("is-mobile-overview", isMobileOverview);
+    syncOverviewButtons();
+
+    if (!supportsCssZoom) {
+      updateMobileOverviewScale();
+    }
+
+    if (persist) {
+      safeStorageSet(MOBILE_VIEW_STORAGE_KEY, isMobileOverview ? "overview" : "focus");
     }
   }
 
   function toggleMobileOverview() {
-    if (isMobileOverview) {
-      exitMobileOverview(true);
+    setMobileViewMode(!isMobileOverview, true);
+  }
+
+  function initMobileViewMode() {
+    updateMobileOverviewScale();
+    const savedMode = safeStorageGet(MOBILE_VIEW_STORAGE_KEY);
+    if (savedMode === "overview" && window.innerWidth < 768) {
+      setMobileViewMode(true, false);
     } else {
-      enterMobileOverview();
+      syncOverviewButtons();
     }
   }
 
@@ -1315,33 +1310,18 @@
       }
     });
 
-    // Mobile Overview 2-Kolom <-> Zoom-In Fokus Soal
+    // Toggle Mode Mobile: Daftar Soal (2-Kolom) <-> Fokus ke Soal (1-Kolom)
     dom.openDrawerBtn.addEventListener("click", toggleMobileOverview);
     dom.floatingDrawerBtn.addEventListener("click", toggleMobileOverview);
     if (dom.closeDrawerBtn) {
-      dom.closeDrawerBtn.addEventListener("click", () => exitMobileOverview(true));
-    }
-
-    // Ketika sedang di Mode Overview 2-Kolom (seperti Foto Kedua), mengetuk area Kartu Soal di kiri langsung Zoom-In Fokus ke Soal
-    if (dom.questionCard) {
-      dom.questionCard.addEventListener(
-        "click",
-        (e) => {
-          if (!isMobileOverview) return;
-          e.preventDefault();
-          e.stopPropagation();
-          exitMobileOverview(true);
-        },
-        true
-      );
+      dom.closeDrawerBtn.addEventListener("click", () => setMobileViewMode(false, true));
     }
 
     // Sesuaikan skala overview saat rotasi layar / resize
     window.addEventListener("resize", () => {
+      updateMobileOverviewScale();
       if (window.innerWidth >= 768 && isMobileOverview) {
-        exitMobileOverview(false);
-      } else if (isMobileOverview) {
-        updateMobileOverviewScale();
+        setMobileViewMode(false, false);
       }
     });
 
@@ -1353,10 +1333,6 @@
       }
       if (!dom.resultModal.hidden) {
         if (e.key === "Escape") dom.resultModal.hidden = true;
-        return;
-      }
-      if (isMobileOverview && e.key === "Escape") {
-        exitMobileOverview(true);
         return;
       }
 
@@ -1373,6 +1349,7 @@
 
   // Inisialisasi Aplikasi
   initTheme();
+  initMobileViewMode();
   initAstronomySky();
   bindEvents();
   renderAll();

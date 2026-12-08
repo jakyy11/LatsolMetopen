@@ -179,13 +179,15 @@ body {
   overflow-x: hidden;
 }
 
-/* Lapisan Langit Aurora Berlapis & Garis Orbit Astronomi */
+/* Lapisan Langit Aurora Berlapis & Garis Orbit Astronomi (Terisolasi di GPU agar tidak repaint saat ganti mode) */
 .aurora-sky {
   position: fixed;
   inset: 0;
   z-index: 0;
   pointer-events: none;
   overflow: hidden;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .nebula-core {
@@ -307,13 +309,14 @@ body {
   height: 100%;
   z-index: 1;
   pointer-events: none;
+  contain: strict;
+  transform: translateZ(0);
 }
 
 .zoom-stage {
   position: relative;
   z-index: 5;
   width: 100%;
-  transition: opacity 0.16s ease;
 }
 
 .floating-drawer-btn {
@@ -324,17 +327,6 @@ body {
 .floating-btn-icon {
   display: inline-flex;
   align-items: center;
-}
-
-.overview-tap-hint {
-  margin-bottom: 16px;
-  padding: 10px 14px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.2));
-  border: 1px dashed var(--accent-primary);
-  color: var(--ink-answered);
-  font-size: 0.88rem;
-  text-align: center;
 }
 
 h1, h2, h3, h4, .site-title, .sidebar-heading, .modal-title, .question-counter {
@@ -1799,6 +1791,37 @@ button {
         persis Foto Kedua (Soal di kiri + Pilih Paket & Nomor Soal di kanan)
    ========================================================================== */
 @media (max-width: 767.98px) {
+  /* Optimasi GPU Mobile: matikan backdrop-filter berat saat zoom/reflow agar transisi mode instan & bebas frame-drop */
+  .site-header,
+  .mobile-nav-bar,
+  .card {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    transition: none !important;
+  }
+
+  [data-theme="cosmos-dark"] .card {
+    background: rgba(12, 20, 44, 0.86);
+  }
+
+  [data-theme="cosmos-light"] .card {
+    background: rgba(255, 255, 255, 0.9);
+  }
+
+  [data-theme="cosmos-dark"] .site-header,
+  [data-theme="cosmos-dark"] .mobile-nav-bar {
+    background: rgba(6, 11, 28, 0.9);
+  }
+
+  [data-theme="cosmos-light"] .site-header,
+  [data-theme="cosmos-light"] .mobile-nav-bar {
+    background: rgba(246, 249, 255, 0.92);
+  }
+
+  .aurora-ribbon {
+    filter: blur(36px);
+  }
+
   /* ---------- A. Elemen Umum Mobile ---------- */
   .floating-drawer-btn {
     display: inline-flex;
@@ -1966,9 +1989,10 @@ button {
     font-size: 0.86rem;
   }
 
-  /* ---------- C. Mode Overview 2 Kolom (Saat Pencet Daftar Soal — Seperti Foto Kedua) ---------- */
+  /* ---------- C. Mode Overview 2 Kolom Tetap (Saat Mode Daftar Soal Aktif — Seperti Foto Kedua) ---------- */
   body.is-mobile-overview .zoom-stage {
     width: 920px;
+    zoom: var(--overview-zoom, 0.42);
     transform-origin: top left;
   }
 
@@ -1999,10 +2023,6 @@ button {
 
   body.is-mobile-overview .drawer-mobile-header {
     display: none !important;
-  }
-
-  body.is-mobile-overview .question-card {
-    cursor: pointer;
   }
 
   body.is-mobile-overview .question-grid {
