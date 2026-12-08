@@ -309,12 +309,32 @@ body {
   pointer-events: none;
 }
 
-.site-header,
-.mobile-nav-bar,
-.main-layout,
-.floating-drawer-btn {
+.zoom-stage {
   position: relative;
   z-index: 5;
+  width: 100%;
+  transition: opacity 0.16s ease;
+}
+
+.floating-drawer-btn {
+  position: fixed;
+  z-index: 55;
+}
+
+.floating-btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.overview-tap-hint {
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.18), rgba(56, 189, 248, 0.2));
+  border: 1px dashed var(--accent-primary);
+  color: var(--ink-answered);
+  font-size: 0.88rem;
+  text-align: center;
 }
 
 h1, h2, h3, h4, .site-title, .sidebar-heading, .modal-title, .question-counter {
@@ -335,12 +355,11 @@ button {
 }
 
 /* ==========================================================================
-   1. Header Observatorium Kosmik
+   1. Header Observatorium Kosmik (Ikut Scroll ke Bawah, Tidak Sticky)
    ========================================================================== */
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
+  position: relative;
+  z-index: 10;
   background: var(--header-bg);
   backdrop-filter: blur(20px) saturate(145%);
   -webkit-backdrop-filter: blur(20px) saturate(145%);
@@ -1161,8 +1180,7 @@ button {
    3. Sidebar Navigasi & Kontrol (Kolom Kanan)
    ========================================================================== */
 .sidebar-column {
-  position: sticky;
-  top: 86px;
+  position: static;
 }
 
 .sidebar-card {
@@ -1405,14 +1423,12 @@ button {
   border-color: var(--border-hover);
 }
 
-/* Grid Nomor Soal */
+/* Grid Nomor Soal (Tampil Penuh Tanpa Terpotong) */
 .question-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 7px;
-  max-height: 292px;
-  overflow-y: auto;
-  padding: 4px 5px 5px 3px;
+  padding: 4px 2px;
 }
 
 .question-grid::-webkit-scrollbar {
@@ -1778,39 +1794,77 @@ button {
 
 /* ==========================================================================
    5. Desain Responsif (Mobile-Friendly < 768px)
+      - Mode Default: Zoom-In Fokus ke Soal (1 Kolom Penuh, Tanpa Drawer Menutupi)
+      - Mode Daftar Soal (body.is-mobile-overview): Zoom-Out 2 Kolom Berdampingan
+        persis Foto Kedua (Soal di kiri + Pilih Paket & Nomor Soal di kanan)
    ========================================================================== */
 @media (max-width: 767.98px) {
-  .container {
+  /* ---------- A. Elemen Umum Mobile ---------- */
+  .floating-drawer-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    position: fixed;
+    right: 16px;
+    bottom: 18px;
+    z-index: 65;
+    min-height: 48px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1.5px solid rgba(56, 189, 248, 0.55);
+    background: var(--bg-card-solid);
+    color: var(--ink-answered);
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    box-shadow: 0 10px 28px -5px rgba(2, 6, 23, 0.6);
+    transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
+  }
+
+  .floating-drawer-btn:active {
+    transform: scale(0.96);
+  }
+
+  body.is-mobile-overview .floating-drawer-btn {
+    background: linear-gradient(135deg, #059669 0%, #0EA5E9 100%);
+    border-color: transparent;
+    color: #FFFFFF;
+    box-shadow: 0 12px 30px -5px rgba(14, 165, 233, 0.55);
+  }
+
+  .drawer-backdrop {
+    display: none !important;
+  }
+
+  /* ---------- B. Mode Fokus Soal (Zoom-In 1 Kolom — Default) ---------- */
+  body:not(.is-mobile-overview) .container {
     padding: 0 14px;
   }
 
-  .header-inner {
+  body:not(.is-mobile-overview) .header-inner {
     padding-top: 12px;
     padding-bottom: 12px;
   }
 
-  .site-subtitle {
+  body:not(.is-mobile-overview) .site-subtitle {
     font-size: 0.79rem;
   }
 
-  .theme-toggle-text,
-  .aurora-toggle-text {
+  body:not(.is-mobile-overview) .theme-toggle-text {
     display: none;
   }
 
-  .aurora-toggle-btn,
-  .theme-toggle-btn {
+  body:not(.is-mobile-overview) .theme-toggle-btn {
     padding: 9px 11px;
     min-width: 42px;
     justify-content: center;
   }
 
-  /* Bar Atas Mobile "Menu & Daftar Soal" */
-  .mobile-nav-bar {
+  /* Bar Info Paket & Tombol Daftar Soal (Ikut scroll alami, tidak menutupi soal!) */
+  body:not(.is-mobile-overview) .mobile-nav-bar {
     display: block;
-    position: sticky;
-    top: 68px;
-    z-index: 35;
+    position: relative;
+    z-index: 9;
     background: var(--header-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
@@ -1865,35 +1919,38 @@ button {
     white-space: nowrap;
   }
 
-  /* Tata Letak 1 Kolom */
-  .main-layout {
+  body:not(.is-mobile-overview) .main-layout {
     grid-template-columns: 1fr;
     padding-top: 16px;
     padding-bottom: 88px;
   }
 
-  .question-card {
+  body:not(.is-mobile-overview) .sidebar-column {
+    display: none !important;
+  }
+
+  body:not(.is-mobile-overview) .question-card {
     padding: 20px 16px;
     border-radius: 18px;
   }
 
-  .option-item {
+  body:not(.is-mobile-overview) .option-item {
     padding: 12px;
     gap: 10px;
   }
 
-  .strike-btn {
+  body:not(.is-mobile-overview) .strike-btn {
     width: 42px;
     height: 42px;
   }
 
-  .card-actions {
+  body:not(.is-mobile-overview) .card-actions {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
 
-  .center-actions {
+  body:not(.is-mobile-overview) .center-actions {
     grid-column: 1 / -1;
     order: -1;
     display: grid;
@@ -1901,88 +1958,60 @@ button {
     gap: 10px;
   }
 
-  .center-actions .btn,
-  .nav-btn {
+  body:not(.is-mobile-overview) .center-actions .btn,
+  body:not(.is-mobile-overview) .nav-btn {
     width: 100%;
     min-height: 46px;
     padding: 10px 12px;
     font-size: 0.86rem;
   }
 
-  /* Drawer Sidebar Mobile */
-  .drawer-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    background: rgba(4, 8, 24, 0.62);
-    backdrop-filter: blur(4px);
+  /* ---------- C. Mode Overview 2 Kolom (Saat Pencet Daftar Soal — Seperti Foto Kedua) ---------- */
+  body.is-mobile-overview .zoom-stage {
+    width: 920px;
+    transform-origin: top left;
   }
 
-  .sidebar-column {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 70;
-    width: min(90vw, 370px);
-    transform: translateX(105%);
-    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  body.is-mobile-overview .container {
+    max-width: 920px;
+    padding: 0 18px;
   }
 
-  .sidebar-column.is-open {
-    transform: translateX(0);
+  body.is-mobile-overview .mobile-nav-bar {
+    display: none !important;
   }
 
-  .sidebar-card {
-    height: 100%;
-    background: var(--bg-card-solid);
-    border-radius: 20px 0 0 20px;
-    overflow-y: auto;
-    padding: 18px 16px 28px;
+  body.is-mobile-overview .main-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 345px;
+    gap: 18px;
+    padding-top: 20px;
+    padding-bottom: 140px;
+    align-items: start;
   }
 
-  .drawer-mobile-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--border-subtle);
+  body.is-mobile-overview .sidebar-column {
+    display: block !important;
+    position: static !important;
+    width: auto !important;
+    transform: none !important;
   }
 
-  .drawer-mobile-title {
-    font-size: 1.08rem;
-    font-weight: 700;
+  body.is-mobile-overview .drawer-mobile-header {
+    display: none !important;
   }
 
-  .question-grid {
-    max-height: none;
+  body.is-mobile-overview .question-card {
+    cursor: pointer;
+  }
+
+  body.is-mobile-overview .question-grid {
     grid-template-columns: repeat(5, 1fr);
     gap: 8px;
   }
 
-  .grid-num-btn {
+  body.is-mobile-overview .grid-num-btn {
     min-height: 44px;
-  }
-
-  /* Tombol Melayang Mobile */
-  .floating-drawer-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    position: fixed;
-    right: 16px;
-    bottom: 18px;
-    z-index: 45;
-    min-height: 46px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 1px solid rgba(56, 189, 248, 0.5);
-    background: var(--bg-card-solid);
-    color: var(--ink-answered);
-    font-family: 'Outfit', sans-serif;
-    font-size: 0.88rem;
-    font-weight: 700;
-    box-shadow: 0 10px 25px -5px rgba(2, 6, 23, 0.5);
+    font-size: 0.96rem;
   }
 }

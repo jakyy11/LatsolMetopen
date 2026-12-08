@@ -29,11 +29,16 @@
     themeToggleBtn: document.getElementById("themeToggleBtn"),
     themeToggleLabel: document.getElementById("themeToggleLabel"),
 
-    // Mobile Drawer
+    // Mobile Overview 2-Kolom <-> Zoom-In Fokus Soal
+    zoomStage: document.getElementById("zoomStage"),
+    questionCard: document.getElementById("questionCard"),
+    overviewTapHint: document.getElementById("overviewTapHint"),
     mobilePaketLabel: document.getElementById("mobilePaketLabel"),
     mobileProgressText: document.getElementById("mobileProgressText"),
     openDrawerBtn: document.getElementById("openDrawerBtn"),
     floatingDrawerBtn: document.getElementById("floatingDrawerBtn"),
+    floatingBtnIcon: document.getElementById("floatingBtnIcon"),
+    floatingBtnText: document.getElementById("floatingBtnText"),
     closeDrawerBtn: document.getElementById("closeDrawerBtn"),
     drawerBackdrop: document.getElementById("drawerBackdrop"),
     sidebarDrawer: document.getElementById("sidebarDrawer"),
@@ -656,7 +661,7 @@
         state = loadPackageState(activePaketId);
         saveState();
         renderAll();
-        closeDrawer();
+        updateMobileOverviewScale();
       });
 
       dom.packageSelector.appendChild(btn);
@@ -744,7 +749,9 @@
         saveState();
         renderQuestionArea();
         renderQuestionGrid();
-        closeDrawer();
+        if (isMobileOverview) {
+          exitMobileOverview(true);
+        }
       });
 
       dom.questionGrid.appendChild(btn);
@@ -1023,7 +1030,9 @@
     saveState();
     renderQuestionArea();
     renderQuestionGrid();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (dom.questionCard && !isMobileOverview) {
+      dom.questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 
   /* ==========================================================================
@@ -1048,9 +1057,12 @@
     state = createDefaultState(activePaketId, shouldShuffle, keepAutoKey);
     saveState();
     dom.resultModal.hidden = true;
-    closeDrawer();
     renderAll();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (isMobileOverview) {
+      updateMobileOverviewScale();
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
   }
 
   function handleShuffleClick() {
@@ -1137,26 +1149,111 @@
     }
 
     renderAll();
-    closeDrawer();
+    if (isMobileOverview) {
+      exitMobileOverview(false);
+    }
     dom.resultModal.hidden = false;
   }
 
   /* ==========================================================================
-     Mobile Drawer
+     Mode Mobile Overview 2-Kolom (Seperti Foto Kedua) <-> Zoom-In Fokus Soal
      ========================================================================== */
 
-  function openDrawer() {
-    dom.sidebarDrawer.classList.add("is-open");
-    dom.drawerBackdrop.hidden = false;
-    dom.openDrawerBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+  const OVERVIEW_STAGE_WIDTH = 920;
+  let isMobileOverview = false;
+
+  const GRID_ICON_SVG = `
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="3" width="7" height="7"></rect>
+      <rect x="14" y="3" width="7" height="7"></rect>
+      <rect x="14" y="14" width="7" height="7"></rect>
+      <rect x="3" y="14" width="7" height="7"></rect>
+    </svg>
+  `;
+
+  const ZOOM_IN_ICON_SVG = `
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"></circle>
+      <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      <line x1="11" y1="8" x2="11" y2="14"></line>
+      <line x1="8" y1="11" x2="14" y2="11"></line>
+    </svg>
+  `;
+
+  function updateMobileOverviewScale() {
+    if (!dom.zoomStage) return;
+
+    if (!isMobileOverview || window.innerWidth >= 768) {
+      dom.zoomStage.style.zoom = "";
+      dom.zoomStage.style.transform = "";
+      dom.zoomStage.style.marginBottom = "";
+      return;
+    }
+
+    const vw = document.documentElement.clientWidth || window.innerWidth;
+    const scale = Math.min(1, vw / OVERVIEW_STAGE_WIDTH);
+
+    const supportsZoom = typeof CSS === "undefined" || !CSS.supports || CSS.supports("zoom", "0.5");
+    if (supportsZoom) {
+      dom.zoomStage.style.transform = "";
+      dom.zoomStage.style.marginBottom = "";
+      dom.zoomStage.style.zoom = scale.toFixed(4);
+      // Koreksi ulang jika lebar viewport berubah setelah scrollbar menyesuaikan
+      const vwAfter = document.documentElement.clientWidth || window.innerWidth;
+      if (vwAfter !== vw) {
+        dom.zoomStage.style.zoom = Math.min(1, vwAfter / OVERVIEW_STAGE_WIDTH).toFixed(4);
+      }
+    } else {
+      dom.zoomStage.style.zoom = "";
+      dom.zoomStage.style.transform = `scale(${scale.toFixed(4)})`;
+      const rawHeight = dom.zoomStage.offsetHeight;
+      dom.zoomStage.style.marginBottom = `${Math.round(rawHeight * (scale - 1))}px`;
+    }
   }
 
-  function closeDrawer() {
-    dom.sidebarDrawer.classList.remove("is-open");
-    dom.drawerBackdrop.hidden = true;
-    dom.openDrawerBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
+  function syncOverviewButtons() {
+    if (dom.overviewTapHint) {
+      dom.overviewTapHint.hidden = !isMobileOverview;
+    }
+    if (dom.openDrawerBtn) {
+      dom.openDrawerBtn.setAttribute("aria-expanded", isMobileOverview ? "true" : "false");
+    }
+    if (dom.floatingBtnIcon) {
+      dom.floatingBtnIcon.innerHTML = isMobileOverview ? ZOOM_IN_ICON_SVG : GRID_ICON_SVG;
+    }
+    if (dom.floatingBtnText) {
+      dom.floatingBtnText.textContent = isMobileOverview ? "Fokus ke Soal" : "Daftar Soal";
+    }
+  }
+
+  function enterMobileOverview() {
+    if (window.innerWidth >= 768) return;
+    isMobileOverview = true;
+    document.body.classList.add("is-mobile-overview");
+    syncOverviewButtons();
+    updateMobileOverviewScale();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function exitMobileOverview(scrollToQuestion = true) {
+    isMobileOverview = false;
+    document.body.classList.remove("is-mobile-overview");
+    syncOverviewButtons();
+    updateMobileOverviewScale();
+
+    if (scrollToQuestion && dom.questionCard) {
+      window.requestAnimationFrame(() => {
+        dom.questionCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+  }
+
+  function toggleMobileOverview() {
+    if (isMobileOverview) {
+      exitMobileOverview(true);
+    } else {
+      enterMobileOverview();
+    }
   }
 
   /* ==========================================================================
@@ -1218,16 +1315,33 @@
       }
     });
 
-    // Mobile Drawer
-    dom.openDrawerBtn.addEventListener("click", openDrawer);
-    dom.floatingDrawerBtn.addEventListener("click", openDrawer);
-    dom.closeDrawerBtn.addEventListener("click", closeDrawer);
-    dom.drawerBackdrop.addEventListener("click", closeDrawer);
+    // Mobile Overview 2-Kolom <-> Zoom-In Fokus Soal
+    dom.openDrawerBtn.addEventListener("click", toggleMobileOverview);
+    dom.floatingDrawerBtn.addEventListener("click", toggleMobileOverview);
+    if (dom.closeDrawerBtn) {
+      dom.closeDrawerBtn.addEventListener("click", () => exitMobileOverview(true));
+    }
 
-    // Tutup drawer otomatis jika layar diperlebar ke mode desktop
+    // Ketika sedang di Mode Overview 2-Kolom (seperti Foto Kedua), mengetuk area Kartu Soal di kiri langsung Zoom-In Fokus ke Soal
+    if (dom.questionCard) {
+      dom.questionCard.addEventListener(
+        "click",
+        (e) => {
+          if (!isMobileOverview) return;
+          e.preventDefault();
+          e.stopPropagation();
+          exitMobileOverview(true);
+        },
+        true
+      );
+    }
+
+    // Sesuaikan skala overview saat rotasi layar / resize
     window.addEventListener("resize", () => {
-      if (window.innerWidth >= 768 && dom.sidebarDrawer.classList.contains("is-open")) {
-        closeDrawer();
+      if (window.innerWidth >= 768 && isMobileOverview) {
+        exitMobileOverview(false);
+      } else if (isMobileOverview) {
+        updateMobileOverviewScale();
       }
     });
 
@@ -1241,8 +1355,8 @@
         if (e.key === "Escape") dom.resultModal.hidden = true;
         return;
       }
-      if (dom.sidebarDrawer.classList.contains("is-open") && e.key === "Escape") {
-        closeDrawer();
+      if (isMobileOverview && e.key === "Escape") {
+        exitMobileOverview(true);
         return;
       }
 

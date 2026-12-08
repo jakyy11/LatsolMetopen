@@ -26,7 +26,9 @@
   </div>
   <canvas id="cosmosCanvas" class="cosmos-canvas" aria-hidden="true"></canvas>
 
-  <!-- Header -->
+  <!-- Zoom Stage: Zoom-In Fokus Soal (1 Kolom) <-> Zoom-Out Overview 2 Kolom (seperti Foto Kedua) -->
+  <div id="zoomStage" class="zoom-stage">
+  <!-- Header (Ikut scroll alami ke bawah, tidak menutupi soal) -->
   <header class="site-header">
     <div class="container header-inner">
       <div class="brand-block">
@@ -83,7 +85,7 @@
           <rect x="14" y="14" width="7" height="7"></rect>
           <rect x="3" y="14" width="7" height="7"></rect>
         </svg>
-        <span>Menu &amp; Daftar Soal</span>
+        <span id="topOverviewBtnText">Daftar Soal &amp; Paket</span>
       </button>
     </div>
   </div>
@@ -93,6 +95,9 @@
     <!-- Kolom Utama / Kiri: Area Soal -->
     <section class="question-column" aria-label="Area Soal">
       <article class="card question-card" id="questionCard">
+        <div id="overviewTapHint" class="overview-tap-hint" hidden>
+          🔍 Ketuk area soal ini atau pilih nomor di kanan untuk <strong>Zoom-In Fokus ke Soal</strong>
+        </div>
         <!-- Bagian Atas Kartu: Badge Topik & Indikator Nomor -->
         <div class="question-meta">
           <span id="topicBadge" class="topic-badge">CPMK 1 · Sub-CPMK 1.1</span>
@@ -301,16 +306,19 @@
       </div>
     </aside>
   </main>
+  </div><!-- /#zoomStage -->
 
-  <!-- Floating Mobile Button (< 768px) untuk akses cepat daftar soal saat scroll panjang -->
-  <button type="button" id="floatingDrawerBtn" class="floating-drawer-btn" aria-label="Buka Menu dan Daftar Soal">
-    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect x="3" y="3" width="7" height="7"></rect>
-      <rect x="14" y="3" width="7" height="7"></rect>
-      <rect x="14" y="14" width="7" height="7"></rect>
-      <rect x="3" y="14" width="7" height="7"></rect>
-    </svg>
-    <span>Daftar Soal</span>
+  <!-- Floating Mobile Button (< 768px): Toggle Daftar Soal (Overview 2 Kolom) <-> Fokus ke Soal (Zoom-In) -->
+  <button type="button" id="floatingDrawerBtn" class="floating-drawer-btn" aria-label="Tampilkan Daftar Soal atau Fokus ke Soal">
+    <span id="floatingBtnIcon" class="floating-btn-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="7" height="7"></rect>
+        <rect x="14" y="3" width="7" height="7"></rect>
+        <rect x="14" y="14" width="7" height="7"></rect>
+        <rect x="3" y="14" width="7" height="7"></rect>
+      </svg>
+    </span>
+    <span id="floatingBtnText">Daftar Soal</span>
   </button>
 
   <!-- Modal Hasil Skor Akhir (Selesai & Rekap) -->
