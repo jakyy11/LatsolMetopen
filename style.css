@@ -1785,45 +1785,128 @@ button {
 }
 
 /* ==========================================================================
-   5. Desain Responsif (Mobile-Friendly < 768px)
-      - Mode Default: Zoom-In Fokus ke Soal (1 Kolom Penuh, Tanpa Drawer Menutupi)
-      - Mode Daftar Soal (body.is-mobile-overview): Zoom-Out 2 Kolom Berdampingan
-        persis Foto Kedua (Soal di kiri + Pilih Paket & Nomor Soal di kanan)
+   5. Desain Responsif & Mode Tampilan HP (Handheld)
+      - Mode Fokus Soal (data-mobile-mode="focus"): Zoom-In 1 Kolom Penuh
+      - Mode Daftar Soal (data-mobile-mode="overview"): Viewport 1024px 2 Kolom
+        Berdampingan Native Hardware-Accelerated (Persis Foto Kedua, Anti-Lag)
    ========================================================================== */
+
+/* Optimasi GPU pada perangkat HP (berlaku di kedua mode: Focus maupun Overview) */
+html.is-handheld .site-header,
+html.is-handheld .mobile-nav-bar,
+html.is-handheld .card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+}
+
+html.is-handheld[data-theme="cosmos-dark"] .card {
+  background: rgba(12, 20, 44, 0.88);
+}
+
+html.is-handheld[data-theme="cosmos-light"] .card {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+html.is-handheld[data-theme="cosmos-dark"] .site-header,
+html.is-handheld[data-theme="cosmos-dark"] .mobile-nav-bar {
+  background: rgba(6, 11, 28, 0.92);
+}
+
+html.is-handheld[data-theme="cosmos-light"] .site-header,
+html.is-handheld[data-theme="cosmos-light"] .mobile-nav-bar {
+  background: rgba(246, 249, 255, 0.94);
+}
+
+html.is-handheld .aurora-ribbon {
+  filter: blur(36px);
+}
+
+html.is-handheld .drawer-backdrop,
+html.is-handheld .drawer-mobile-header {
+  display: none !important;
+}
+
+/* ---------- A. Mode Fokus Soal (1 Kolom Penuh Zoom-In) ---------- */
 @media (max-width: 767.98px) {
-  /* Optimasi GPU Mobile: matikan backdrop-filter berat saat zoom/reflow agar transisi mode instan & bebas frame-drop */
-  .site-header,
-  .mobile-nav-bar,
-  .card {
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    transition: none !important;
+  html:not([data-mobile-mode="overview"]) .container {
+    padding: 0 14px;
   }
 
-  [data-theme="cosmos-dark"] .card {
-    background: rgba(12, 20, 44, 0.86);
+  html:not([data-mobile-mode="overview"]) .header-inner {
+    padding-top: 12px;
+    padding-bottom: 12px;
   }
 
-  [data-theme="cosmos-light"] .card {
-    background: rgba(255, 255, 255, 0.9);
+  html:not([data-mobile-mode="overview"]) .site-subtitle {
+    font-size: 0.79rem;
   }
 
-  [data-theme="cosmos-dark"] .site-header,
-  [data-theme="cosmos-dark"] .mobile-nav-bar {
-    background: rgba(6, 11, 28, 0.9);
+  html:not([data-mobile-mode="overview"]) .theme-toggle-text {
+    display: none;
   }
 
-  [data-theme="cosmos-light"] .site-header,
-  [data-theme="cosmos-light"] .mobile-nav-bar {
-    background: rgba(246, 249, 255, 0.92);
+  html:not([data-mobile-mode="overview"]) .theme-toggle-btn {
+    padding: 9px 11px;
+    min-width: 42px;
+    justify-content: center;
   }
 
-  .aurora-ribbon {
-    filter: blur(36px);
+  html:not([data-mobile-mode="overview"]) .mobile-nav-bar {
+    display: block;
+    position: relative;
+    z-index: 9;
+    border-bottom: 1px solid var(--border-subtle);
   }
 
-  /* ---------- A. Elemen Umum Mobile ---------- */
-  .floating-drawer-btn {
+  html:not([data-mobile-mode="overview"]) .main-layout {
+    grid-template-columns: 1fr;
+    padding-top: 16px;
+    padding-bottom: 88px;
+  }
+
+  html:not([data-mobile-mode="overview"]) .sidebar-column {
+    display: none !important;
+  }
+
+  html:not([data-mobile-mode="overview"]) .question-card {
+    padding: 20px 16px;
+    border-radius: 18px;
+  }
+
+  html:not([data-mobile-mode="overview"]) .option-item {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  html:not([data-mobile-mode="overview"]) .strike-btn {
+    width: 42px;
+    height: 42px;
+  }
+
+  html:not([data-mobile-mode="overview"]) .card-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  html:not([data-mobile-mode="overview"]) .center-actions {
+    grid-column: 1 / -1;
+    order: -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  html:not([data-mobile-mode="overview"]) .center-actions .btn,
+  html:not([data-mobile-mode="overview"]) .nav-btn {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    font-size: 0.86rem;
+  }
+
+  html:not([data-mobile-mode="overview"]) .floating-drawer-btn {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1841,197 +1924,114 @@ button {
     font-size: 0.9rem;
     font-weight: 700;
     box-shadow: 0 10px 28px -5px rgba(2, 6, 23, 0.6);
-    transition: transform 0.16s ease, background-color 0.18s ease, border-color 0.18s ease;
   }
+}
 
-  .floating-drawer-btn:active {
-    transform: scale(0.96);
-  }
+.mobile-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 9px;
+  padding-bottom: 9px;
+}
 
-  body.is-mobile-overview .floating-drawer-btn {
-    background: linear-gradient(135deg, #059669 0%, #0EA5E9 100%);
-    border-color: transparent;
-    color: #FFFFFF;
-    box-shadow: 0 12px 30px -5px rgba(14, 165, 233, 0.55);
-  }
+.mobile-progress-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
 
-  .drawer-backdrop {
-    display: none !important;
-  }
+.mobile-paket-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tint-answered);
+  color: var(--ink-answered);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
-  /* ---------- B. Mode Fokus Soal (Zoom-In 1 Kolom — Default) ---------- */
-  body:not(.is-mobile-overview) .container {
-    padding: 0 14px;
-  }
+.mobile-progress-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
 
-  body:not(.is-mobile-overview) .header-inner {
-    padding-top: 12px;
-    padding-bottom: 12px;
-  }
+.mobile-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+  background: var(--tint-answered);
+  color: var(--ink-answered);
+  font-size: 0.82rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
-  body:not(.is-mobile-overview) .site-subtitle {
-    font-size: 0.79rem;
-  }
+/* ---------- B. Mode Daftar Soal Tetap (Viewport Native 1024px 2 Kolom — Seperti Foto Kedua) ---------- */
+html.is-handheld[data-mobile-mode="overview"] .container {
+  max-width: 1024px;
+  padding: 0 20px;
+}
 
-  body:not(.is-mobile-overview) .theme-toggle-text {
-    display: none;
-  }
+html.is-handheld[data-mobile-mode="overview"] .mobile-nav-bar {
+  display: none !important;
+}
 
-  body:not(.is-mobile-overview) .theme-toggle-btn {
-    padding: 9px 11px;
-    min-width: 42px;
-    justify-content: center;
-  }
+html.is-handheld[data-mobile-mode="overview"] .main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 356px;
+  gap: 20px;
+  padding-top: 22px;
+  padding-bottom: 180px;
+  align-items: start;
+}
 
-  /* Bar Info Paket & Tombol Daftar Soal (Ikut scroll alami, tidak menutupi soal!) */
-  body:not(.is-mobile-overview) .mobile-nav-bar {
-    display: block;
-    position: relative;
-    z-index: 9;
-    background: var(--header-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border-subtle);
-  }
+html.is-handheld[data-mobile-mode="overview"] .sidebar-column {
+  display: block !important;
+  position: static !important;
+}
 
-  .mobile-nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding-top: 9px;
-    padding-bottom: 9px;
-  }
+html.is-handheld[data-mobile-mode="overview"] .grid-num-btn {
+  min-height: 44px;
+  font-size: 0.96rem;
+}
 
-  .mobile-progress-mini {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    min-width: 0;
-  }
+/* Tombol melayang di kanan bawah diskalakan proporsional di viewport 1024px agar tetap besar & nyaman disentuh jari */
+html.is-handheld[data-mobile-mode="overview"] .floating-drawer-btn {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 16px;
+  position: fixed;
+  right: 34px;
+  bottom: 40px;
+  z-index: 65;
+  min-height: 112px;
+  padding: 22px 42px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #059669 0%, #0EA5E9 100%);
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
+  font-family: 'Outfit', sans-serif;
+  font-size: 2.1rem;
+  font-weight: 700;
+  box-shadow: 0 20px 48px -8px rgba(14, 165, 233, 0.65);
+}
 
-  .mobile-paket-pill {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: var(--tint-answered);
-    color: var(--ink-answered);
-    font-size: 0.76rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
+html.is-handheld[data-mobile-mode="overview"] .floating-drawer-btn svg {
+  width: 42px;
+  height: 42px;
+}
 
-  .mobile-progress-count {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-secondary);
-    white-space: nowrap;
-  }
-
-  .mobile-drawer-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 40px;
-    padding: 7px 12px;
-    border-radius: 10px;
-    border: 1px solid rgba(56, 189, 248, 0.45);
-    background: var(--tint-answered);
-    color: var(--ink-answered);
-    font-size: 0.82rem;
-    font-weight: 700;
-    white-space: nowrap;
-  }
-
-  body:not(.is-mobile-overview) .main-layout {
-    grid-template-columns: 1fr;
-    padding-top: 16px;
-    padding-bottom: 88px;
-  }
-
-  body:not(.is-mobile-overview) .sidebar-column {
-    display: none !important;
-  }
-
-  body:not(.is-mobile-overview) .question-card {
-    padding: 20px 16px;
-    border-radius: 18px;
-  }
-
-  body:not(.is-mobile-overview) .option-item {
-    padding: 12px;
-    gap: 10px;
-  }
-
-  body:not(.is-mobile-overview) .strike-btn {
-    width: 42px;
-    height: 42px;
-  }
-
-  body:not(.is-mobile-overview) .card-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  body:not(.is-mobile-overview) .center-actions {
-    grid-column: 1 / -1;
-    order: -1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-
-  body:not(.is-mobile-overview) .center-actions .btn,
-  body:not(.is-mobile-overview) .nav-btn {
-    width: 100%;
-    min-height: 46px;
-    padding: 10px 12px;
-    font-size: 0.86rem;
-  }
-
-  /* ---------- C. Mode Overview 2 Kolom Tetap (Saat Mode Daftar Soal Aktif — Seperti Foto Kedua) ---------- */
-  body.is-mobile-overview .zoom-stage {
-    width: 920px;
-    zoom: var(--overview-zoom, 0.42);
-    transform-origin: top left;
-  }
-
-  body.is-mobile-overview .container {
-    max-width: 920px;
-    padding: 0 18px;
-  }
-
-  body.is-mobile-overview .mobile-nav-bar {
-    display: none !important;
-  }
-
-  body.is-mobile-overview .main-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 345px;
-    gap: 18px;
-    padding-top: 20px;
-    padding-bottom: 140px;
-    align-items: start;
-  }
-
-  body.is-mobile-overview .sidebar-column {
-    display: block !important;
-    position: static !important;
-    width: auto !important;
-    transform: none !important;
-  }
-
-  body.is-mobile-overview .drawer-mobile-header {
-    display: none !important;
-  }
-
-  body.is-mobile-overview .question-grid {
-    grid-template-columns: repeat(5, 1fr);
-    gap: 8px;
-  }
-
-  body.is-mobile-overview .grid-num-btn {
-    min-height: 44px;
-    font-size: 0.96rem;
-  }
+html.is-handheld[data-mobile-mode="overview"] .modal-card {
+  max-width: 720px;
+  padding: 36px;
+  transform: scale(1.22);
 }

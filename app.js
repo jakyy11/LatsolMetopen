@@ -24,6 +24,7 @@
   // Referensi Elemen DOM
   const dom = {
     html: document.documentElement,
+    viewportMeta: document.getElementById("viewportMeta"),
     auroraBackdrop: document.getElementById("auroraBackdrop"),
     cosmosCanvas: document.getElementById("cosmosCanvas"),
     themeToggleBtn: document.getElementById("themeToggleBtn"),
@@ -670,7 +671,6 @@
         state = loadPackageState(activePaketId);
         saveState();
         renderAll();
-        updateMobileOverviewScale();
       });
 
       dom.packageSelector.appendChild(btn);
@@ -1064,9 +1064,7 @@
     saveState();
     dom.resultModal.hidden = true;
     renderAll();
-    if (isMobileOverview) {
-      updateMobileOverviewScale();
-    } else {
+    if (!isMobileOverview) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }
@@ -1160,14 +1158,32 @@
 
   /* ==========================================================================
      Mode Tetap Mobile: Mode Daftar Soal (2-Kolom) <-> Mode Fokus Soal (1-Kolom)
-     Dioptimalkan tanpa forced-reflow & tanpa smooth-scroll saat ganti mode
+     Menggunakan Native Hardware Viewport (width=1024 <-> width=device-width)
+     Anti-Lag & TIDAK AKAN kembali otomatis saat klik soal / opsi / berikutnya
      ========================================================================== */
 
-  const OVERVIEW_STAGE_WIDTH = 920;
+  const OVERVIEW_VIEWPORT_WIDTH = 1024;
   const MOBILE_VIEW_STORAGE_KEY = "metopen_quiz_mobile_view_mode";
+
+  const initialClientW = document.documentElement.clientWidth || window.innerWidth || 390;
+  const minScreenDim = Math.min(window.screen.width || 9999, window.screen.height || 9999);
+  const hasTouchInput =
+    "ontouchstart" in window ||
+    (navigator && navigator.maxTouchPoints > 0) ||
+    (window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+
+  // Deteksi fisik perangkat HP sekali di awal (tidak terpengaruh perubahan ukuran viewport/URL bar)
+  const isRealHandheld = minScreenDim < 768 || (hasTouchInput && initialClientW < 900);
+  const portraitDipWidth = Math.max(
+    320,
+    Math.min(initialClientW, window.screen.width || initialClientW, window.screen.height || initialClientW)
+  );
+  const landscapeDipWidth = Math.max(
+    portraitDipWidth,
+    Math.max(window.screen.width || initialClientW, window.screen.height || initialClientW)
+  );
+
   let isMobileOverview = false;
-  const supportsCssZoom =
-    typeof CSS === "undefined" || !CSS.supports || CSS.supports("zoom", "0.5");
 
   const GRID_ICON_SVG = `
     <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -1187,21 +1203,12 @@
     </svg>
   `;
 
-  function updateMobileOverviewScale() {
-    const vw = document.documentElement.clientWidth || window.innerWidth;
-    const scale = Math.min(1, vw / OVERVIEW_STAGE_WIDTH);
-    dom.html.style.setProperty("--overview-zoom", scale.toFixed(4));
-
-    if (!supportsCssZoom && dom.zoomStage) {
-      if (isMobileOverview && window.innerWidth < 768) {
-        dom.zoomStage.style.transform = `scale(${scale.toFixed(4)})`;
-        const rawHeight = dom.zoomStage.offsetHeight;
-        dom.zoomStage.style.marginBottom = `${Math.round(rawHeight * (scale - 1))}px`;
-      } else {
-        dom.zoomStage.style.transform = "";
-        dom.zoomStage.style.marginBottom = "";
-      }
-    }
+  function getDeviceDipWidth() {
+    const isLandscape =
+      (window.screen && window.screen.orientation && String(window.screen.orientation.type).includes("landscape")) ||
+      window.orientation === 90 ||
+      window.orientation === -90;
+    return isLandscape ? landscapeDipWidth : portraitDipWidth;
   }
 
   function syncOverviewButtons() {
@@ -1216,21 +1223,56 @@
     }
   }
 
-  function setMobileViewMode(enableOverview, persist = true) {
-    if (window.innerWidth >= 768) {
-      enableOverview = false;
-    }
+  function applyViewportForMode(overviewActive) {
+    if (isRealHandheld && dom.viewportMeta) {
+      dom.html.classList.add("is-handheld");
+      if (dom.zoomStage) {
+        dom.zoomStage.style.zoom = "";
+      }
 
-    // Jeda kanvas 160ms agar 100% GPU dipakai untuk transisi tata letak yang instan & mulus
-    pauseSkyUntil = performance.now() + 160;
+      if (overviewActive) {
+        const dipW = getDeviceDipWidth();
+        const scale = Math.min(1, Math.max(0.25, dipW / OVERVIEW_VIEWPORT_WIDTH)).toFixed(4);
+        dom.html.setAttribute("data-mobile-mode", "overview");
+        dom.viewportMeta.setAttribute(
+          "content",
+          `width=${OVERVIEW_VIEWPORT_WIDTH}, initial-scale=${scale}, minimum-scale=${scale}, maximum-scale=3.0`
+        );
+      } else {
+        dom.html.setAttribute("data-mobile-mode", "focus");
+        dom.viewportMeta.setAttribute(
+          "content",
+          "width=device-width, initial-scale=1.0, minimum-scale=1.0, maximum-scale=1.0"
+        );
+        window.setTimeout(() => {
+          if (!isMobileOverview && dom.viewportMeta) {
+            dom.viewportMeta.setAttribute("content", "width=device-width, initial-scale=1.0");
+          }
+        }, 90);
+      }
+    } else if (dom.zoomStage) {
+      // Fallback hanya bila dibuka di jendela browser PC yang dipersempit < 768px
+      if (overviewActive && window.innerWidth < 768) {
+        dom.html.classList.add("is-handheld");
+        dom.html.setAttribute("data-mobile-mode", "overview");
+        const scale = Math.min(1, window.innerWidth / OVERVIEW_VIEWPORT_WIDTH).toFixed(4);
+        dom.zoomStage.style.width = OVERVIEW_VIEWPORT_WIDTH + "px";
+        dom.zoomStage.style.zoom = scale;
+      } else {
+        if (!isRealHandheld) dom.html.classList.remove("is-handheld");
+        dom.html.setAttribute("data-mobile-mode", "focus");
+        dom.zoomStage.style.width = "";
+        dom.zoomStage.style.zoom = "";
+      }
+    }
+  }
+
+  function setMobileViewMode(enableOverview, persist = true) {
+    pauseSkyUntil = performance.now() + 180;
     isMobileOverview = Boolean(enableOverview);
 
-    document.body.classList.toggle("is-mobile-overview", isMobileOverview);
+    applyViewportForMode(isMobileOverview);
     syncOverviewButtons();
-
-    if (!supportsCssZoom) {
-      updateMobileOverviewScale();
-    }
 
     if (persist) {
       safeStorageSet(MOBILE_VIEW_STORAGE_KEY, isMobileOverview ? "overview" : "focus");
@@ -1242,11 +1284,14 @@
   }
 
   function initMobileViewMode() {
-    updateMobileOverviewScale();
+    if (isRealHandheld) {
+      dom.html.classList.add("is-handheld");
+    }
     const savedMode = safeStorageGet(MOBILE_VIEW_STORAGE_KEY);
-    if (savedMode === "overview" && window.innerWidth < 768) {
+    if (savedMode === "overview" && (isRealHandheld || window.innerWidth < 768)) {
       setMobileViewMode(true, false);
     } else {
+      dom.html.setAttribute("data-mobile-mode", "focus");
       syncOverviewButtons();
     }
   }
@@ -1317,11 +1362,10 @@
       dom.closeDrawerBtn.addEventListener("click", () => setMobileViewMode(false, true));
     }
 
-    // Sesuaikan skala overview saat rotasi layar / resize
-    window.addEventListener("resize", () => {
-      updateMobileOverviewScale();
-      if (window.innerWidth >= 768 && isMobileOverview) {
-        setMobileViewMode(false, false);
+    // Saat rotasi layar HP (portrait <-> landscape), sesuaikan skala tanpa keluar dari mode overview!
+    window.addEventListener("orientationchange", () => {
+      if (isMobileOverview && isRealHandheld) {
+        window.setTimeout(() => applyViewportForMode(true), 120);
       }
     });
 
