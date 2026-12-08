@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="cosmos-dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Website latihan soal pilihan ganda Metodologi Penelitian (Metopen) lengkap dengan pembahasan, mode Midnight Study, dan rekap skor." />
+  <title>Latihan Soal Metodologi Penelitian (Metopen)</title>
+
+  <!-- Google Fonts: Outfit (Heading) & Inter (Body/Soal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Astronomy & Aurora Borealis Sky Layer (Auto-Active di Dark Mode & White Mode) -->
+  <div id="auroraBackdrop" class="aurora-sky" aria-hidden="true">
+    <div class="nebula-core"></div>
+    <div class="aurora-ribbon aurora-ribbon-1"></div>
+    <div class="aurora-ribbon aurora-ribbon-2"></div>
+    <div class="aurora-ribbon aurora-ribbon-3"></div>
+    <div class="aurora-ribbon aurora-ribbon-4"></div>
+    <div class="orbital-ring orbital-ring-1"></div>
+    <div class="orbital-ring orbital-ring-2"></div>
+  </div>
+  <canvas id="cosmosCanvas" class="cosmos-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-topline">
+          <span class="astro-emblem" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-24 12 12)"></ellipse>
+            </svg>
+          </span>
+          <span class="brand-badge">METOPEN · S1 PENDIDIKAN FISIKA</span>
+        </div>
+        <h1 class="site-title">Latihan Soal Metodologi Penelitian</h1>
+        <p class="site-subtitle">Simulasi UAS Pilihan Ganda Berbasis Kasus JASP/SPSS &amp; Analisis Kualitatif</p>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Ganti mode Dark atau White" title="Ganti Dark / White Mode">
+          <span class="theme-icon icon-moon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </span>
+          <span class="theme-icon icon-sun" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </span>
+          <span id="themeToggleLabel" class="theme-toggle-text">White Mode</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Top Bar / Trigger Drawer (< 768px) -->
+  <div class="mobile-nav-bar">
+    <div class="container mobile-nav-inner">
+      <div class="mobile-progress-mini">
+        <span id="mobilePaketLabel" class="mobile-paket-pill">Versi 1</span>
+        <span id="mobileProgressText" class="mobile-progress-count">0 / 50 dijawab</span>
+      </div>
+      <button type="button" id="openDrawerBtn" class="mobile-drawer-btn" aria-expanded="false" aria-controls="sidebarDrawer">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7"></rect>
+          <rect x="14" y="3" width="7" height="7"></rect>
+          <rect x="14" y="14" width="7" height="7"></rect>
+          <rect x="3" y="14" width="7" height="7"></rect>
+        </svg>
+        <span>Menu &amp; Daftar Soal</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Main Content Layout -->
+  <main class="container main-layout">
+    <!-- Kolom Utama / Kiri: Area Soal -->
+    <section class="question-column" aria-label="Area Soal">
+      <article class="card question-card" id="questionCard">
+        <!-- Bagian Atas Kartu: Badge Topik & Indikator Nomor -->
+        <div class="question-meta">
+          <span id="topicBadge" class="topic-badge">CPMK 1 · Sub-CPMK 1.1</span>
+          <div class="question-meta-right">
+            <span id="shuffleActiveBadge" class="shuffle-pill" hidden>Mode Acak</span>
+            <span id="examFinishedBadge" class="finished-pill" hidden>Mode Tinjau Rekap</span>
+            <span id="questionCounter" class="question-counter">Soal 1 dari 50</span>
+          </div>
+        </div>
+
+        <!-- Teks Pertanyaan -->
+        <div id="questionBody" class="question-body">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+
+        <!-- Petunjuk singkat pencoret opsi -->
+        <div class="options-hint">
+          <span>Pilih satu jawaban terbaik. Gunakan ikon coret di kanan opsi untuk mengeliminasi pengecoh.</span>
+        </div>
+
+        <!-- Daftar Pilihan Ganda A-E -->
+        <div id="optionsList" class="options-list" role="radiogroup" aria-label="Pilihan Jawaban">
+          <!-- Diisi dinamis oleh app.js -->
+        </div>
+
+        <!-- Kotak Pembahasan -->
+        <section id="explanationBox" class="explanation-box" hidden aria-live="polite">
+          <div class="explanation-header">
+            <div class="explanation-title-wrap">
+              <span class="explanation-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6"></path>
+                  <path d="M10 22h4"></path>
+                  <path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"></path>
+                </svg>
+              </span>
+              <h2 class="explanation-heading">Kunci Jawaban &amp; Pembahasan</h2>
+            </div>
+            <span id="userAnswerVerdict" class="verdict-badge">Kunci Dibuka</span>
+          </div>
+
+          <div id="correctKeyBanner" class="correct-key-banner">
+            <!-- Kunci Jawaban: X -->
+          </div>
+
+          <div class="explanation-section">
+            <h3 id="whyCorrectHeading" class="explanation-subheading correct-subheading">Mengapa opsi ini benar</h3>
+            <p id="whyCorrectText" class="explanation-text"></p>
+          </div>
+
+          <div class="explanation-section">
+            <h3 class="explanation-subheading wrong-subheading">Alasan pilihan lain salah</h3>
+            <ul id="whyWrongList" class="why-wrong-list">
+              <!-- Diisi dinamis -->
+            </ul>
+          </div>
+        </section>
+
+        <!-- Tombol Aksi Bawah Kartu -->
+        <div class="card-actions">
+          <button type="button" id="prevBtn" class="btn btn-secondary nav-btn">
+            <span>&larr; Sebelumnya</span>
+          </button>
+
+          <div class="center-actions">
+            <button type="button" id="doubtBtn" class="btn btn-doubt" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                <line x1="4" y1="22" x2="4" y2="15"></line>
+              </svg>
+              <span>Ragu-ragu</span>
+            </button>
+
+            <button type="button" id="revealBtn" class="btn btn-outline-accent" aria-expanded="false">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <span id="revealBtnText">Lihat Kunci &amp; Pembahasan</span>
+            </button>
+          </div>
+
+          <button type="button" id="nextBtn" class="btn btn-primary nav-btn">
+            <span>Berikutnya &rarr;</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Backdrop untuk Mobile Drawer -->
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+
+    <!-- Kolom Kanan: Sidebar Navigasi & Kontrol -->
+    <aside id="sidebarDrawer" class="sidebar-column" aria-label="Navigasi dan Kontrol Kuis">
+      <div class="card sidebar-card">
+        <!-- Header khusus Drawer Mobile -->
+        <div class="drawer-mobile-header">
+          <h2 class="drawer-mobile-title">Menu &amp; Daftar Soal</h2>
+          <button type="button" id="closeDrawerBtn" class="close-drawer-btn" aria-label="Tutup Menu">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- 1. Pemilih Paket (Multi-Paket Dinamis) -->
+        <div class="sidebar-section">
+          <div class="section-label-row">
+            <h2 class="sidebar-heading">Pilih Paket</h2>
+          </div>
+          <div id="packageSelector" class="package-selector" role="tablist" aria-label="Daftar Paket Soal">
+            <!-- Di-generate dinamis dari daftarPaket di data/soal.js -->
+          </div>
+          <p id="packageDescription" class="package-desc"></p>
+        </div>
+
+        <!-- 2. Progress Bar Visual -->
+        <div class="sidebar-section">
+          <div class="progress-header">
+            <span class="sidebar-heading">Progres Pengerjaan</span>
+            <span id="progressText" class="progress-count">0 / 50 dijawab</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
+            <div id="progressBarFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- 3. Kontrol Sesi: Toggle Kunci Otomatis & Acak Soal -->
+        <div class="sidebar-section controls-section">
+          <label class="switch-row" for="autoKeyToggle">
+            <span class="switch-info">
+              <span class="switch-title">Kunci Otomatis</span>
+              <span class="switch-desc">Tampilkan kunci jawaban &amp; pembahasan secara otomatis</span>
+            </span>
+            <span class="toggle-switch">
+              <input type="checkbox" id="autoKeyToggle" />
+              <span class="toggle-slider"></span>
+            </span>
+          </label>
+
+          <div class="shuffle-controls">
+            <button type="button" id="shuffleBtn" class="btn btn-shuffle">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 3 21 3 21 8"></polyline>
+                <line x1="4" y1="20" x2="21" y2="3"></line>
+                <polyline points="21 16 21 21 16 21"></polyline>
+                <line x1="15" y1="15" x2="21" y2="21"></line>
+                <line x1="4" y1="4" x2="9" y2="9"></line>
+              </svg>
+              <span id="shuffleBtnText">Acak Soal &amp; Opsi</span>
+            </button>
+            <button type="button" id="restoreOrderBtn" class="btn btn-ghost-sm" hidden title="Kembalikan urutan soal & opsi ke urutan asli">
+              Urutan Asli
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Grid Nomor Soal & Legenda -->
+        <div class="sidebar-section">
+          <div class="section-label-row">
+            <h2 class="sidebar-heading">Daftar Nomor Soal</h2>
+          </div>
+          <div id="questionGrid" class="question-grid" aria-label="Grid Navigasi Nomor Soal">
+            <!-- Di-generate dinamis -->
+          </div>
+
+          <div class="legend-grid" aria-label="Legenda Warna Indikator">
+            <div class="legend-item">
+              <span class="legend-dot dot-unanswered"></span>
+              <span>Belum dijawab</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-answered"></span>
+              <span>Dijawab</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-doubt"></span>
+              <span>Ragu-ragu</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-correct"></span>
+              <span>Benar</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-wrong"></span>
+              <span>Salah</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Tombol Selesai & Rekap + Reset -->
+        <div class="sidebar-footer">
+          <button type="button" id="finishBtn" class="btn btn-finish">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <span>Selesai &amp; Rekap</span>
+          </button>
+
+          <button type="button" id="resetSidebarBtn" class="btn btn-reset-subtle">
+            Reset / Ulangi Paket
+          </button>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Floating Mobile Button (< 768px) untuk akses cepat daftar soal saat scroll panjang -->
+  <button type="button" id="floatingDrawerBtn" class="floating-drawer-btn" aria-label="Buka Menu dan Daftar Soal">
+    <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="7" height="7"></rect>
+      <rect x="14" y="3" width="7" height="7"></rect>
+      <rect x="14" y="14" width="7" height="7"></rect>
+      <rect x="3" y="14" width="7" height="7"></rect>
+    </svg>
+    <span>Daftar Soal</span>
+  </button>
+
+  <!-- Modal Hasil Skor Akhir (Selesai & Rekap) -->
+  <div id="resultModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="resultModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span id="modalPackageTag" class="topic-badge">Versi 1</span>
+          <h2 id="resultModalTitle" class="modal-title">Rekap Hasil Latihan</h2>
+        </div>
+        <button type="button" id="closeModalBtn" class="close-drawer-btn" aria-label="Tutup Rekap">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="score-hero">
+        <div class="score-circle">
+          <span id="finalScoreValue" class="score-number">0</span>
+          <span class="score-max">/ 100</span>
+        </div>
+        <p id="finalScoreSummary" class="score-summary-text">Terus semangat berlatih!</p>
+      </div>
+
+      <div class="stats-recap-grid">
+        <div class="stat-box stat-correct">
+          <span class="stat-label">Benar</span>
+          <strong id="recapCorrect" class="stat-val">0</strong>
+        </div>
+        <div class="stat-box stat-wrong">
+          <span class="stat-label">Salah</span>
+          <strong id="recapWrong" class="stat-val">0</strong>
+        </div>
+        <div class="stat-box stat-empty">
+          <span class="stat-label">Kosong</span>
+          <strong id="recapEmpty" class="stat-val">0</strong>
+        </div>
+        <div class="stat-box stat-doubt">
+          <span class="stat-label">Ragu-ragu</span>
+          <strong id="recapDoubt" class="stat-val">0</strong>
+        </div>
+      </div>
+
+      <p class="modal-note">
+        Seluruh kunci jawaban dan pembahasan pada grid nomor soal kini telah dibuka agar Anda dapat meninjau setiap butir soal.
+      </p>
+
+      <div class="modal-actions">
+        <button type="button" id="reviewAnswersBtn" class="btn btn-primary">
+          Tinjau Pembahasan
+        </button>
+        <button type="button" id="resetModalBtn" class="btn btn-danger-outline">
+          Reset / Ulangi Paket
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Konfirmasi (untuk Acak Soal / Reset Paket agar aman dan bebas alert browser kaku) -->
+  <div id="confirmModal" class="modal-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-card confirm-modal-card">
+      <h2 id="confirmModalTitle" class="modal-title">Konfirmasi</h2>
+      <p id="confirmModalDesc" class="confirm-desc"></p>
+      <div class="modal-actions">
+        <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Batal</button>
+        <button type="button" id="confirmOkBtn" class="btn btn-primary">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/soal.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
