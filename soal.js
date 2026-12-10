@@ -1467,5 +1467,1086 @@ const daftarPaket = {
         ]
       }
     ]
+  },
+
+  v_febri1: {
+    nama: "V.Febri1",
+    deskripsi: "UAS Metodologi Penelitian & Statistik Pendidikan Fisika (50 Butir + Kunci & Pembahasan)",
+    soal: [
+      // ==================== Statistik Deskriptif (Soal 1–6) ====================
+      {
+        id: 1,
+        topik: "Statistik Deskriptif — Ukuran Pemusatan (Mean)",
+        pertanyaan: `<p>Dalam sebuah praktikum ayunan matematis, seorang mahasiswa mencatat waktu 10 ayunan dari 6 kali pengulangan pengukuran sebagai berikut (dalam detik): <strong>14,2; 14,5; 14,0; 14,3; 14,6; dan 14,2</strong>. Nilai rata-rata (mean) waktu ayunan dari data tunggal tersebut adalah ....</p>`,
+        opsi: [
+          "14,20 detik",
+          "14,25 detik",
+          "14,30 detik",
+          "14,35 detik",
+          "14,40 detik"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Mean data tunggal dihitung dengan menjumlahkan seluruh data dibagi banyaknya data: (14,2 + 14,5 + 14,0 + 14,3 + 14,6 + 14,2) / 6 = 85,8 / 6 = 14,30 detik.",
+        alasanSalah: [
+          "14,20 detik adalah nilai modus (muncul dua kali), bukan hasil rata-rata keenam pengukuran.",
+          "14,25 detik adalah nilai tengah (median) dari urutan 14,0; 14,2; 14,2; 14,3; 14,5; 14,6, bukan nilai mean.",
+          "",
+          "14,35 detik diperoleh jika terjadi kekeliruan penjumlahan total menjadi 86,1 detik.",
+          "14,40 detik terlalu tinggi dibanding hasil pembagian 85,8 / 6 = 14,30 detik."
+        ]
+      },
+      {
+        id: 2,
+        topik: "Statistik Deskriptif — Ukuran Pemusatan (Modus)",
+        pertanyaan: `<p>Nilai kuis konsep Hukum Newton pada 12 siswa kelas XI MIPA adalah sebagai berikut: <strong>75, 80, 70, 85, 80, 90, 75, 80, 65, 85, 80, 70</strong>. Modus dari sebaran nilai kuis fisika tersebut adalah ....</p>`,
+        opsi: [
+          "70",
+          "75",
+          "80",
+          "85",
+          "90"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Modus adalah nilai yang paling sering muncul. Pada data tersebut, nilai 80 muncul sebanyak 4 kali (frekuensi tertinggi dibanding nilai lainnya: 70 muncul 2 kali, 75 muncul 2 kali, 85 muncul 2 kali, serta 65 dan 90 masing-masing 1 kali).",
+        alasanSalah: [
+          "Nilai 70 hanya muncul sebanyak 2 kali, lebih sedikit dibanding nilai 80 yang muncul 4 kali.",
+          "Nilai 75 hanya muncul sebanyak 2 kali sehingga bukan frekuensi tertinggi.",
+          "",
+          "Nilai 85 hanya muncul sebanyak 2 kali pada sebaran data tersebut.",
+          "Nilai 90 adalah nilai maksimum dan hanya muncul 1 kali."
+        ]
+      },
+      {
+        id: 3,
+        topik: "Statistik Deskriptif — Ukuran Pemusatan (Median)",
+        pertanyaan: `<p>Hasil tes diagnostik pemahaman konsep fluida statis dari 9 peserta didik diperoleh skor: <strong>68, 84, 72, 90, 76, 64, 80, 78, 88</strong>. Nilai tengah (median) dari skor tes diagnostik tersebut adalah ....</p>`,
+        opsi: [
+          "76",
+          "78",
+          "80",
+          "82",
+          "84"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Data diurutkan terlebih dahulu dari terkecil ke terbesar: 64, 68, 72, 76, [78], 80, 84, 88, 90. Karena n = 9 (ganjil), median berada pada data ke-(9 + 1)/2 = data ke-5, yaitu 78.",
+        alasanSalah: [
+          "76 adalah data ke-4 setelah diurutkan (atau tertukar dengan data ke-5 sebelum diurutkan secara benar).",
+          "",
+          "80 adalah data ke-6 setelah data diurutkan dari terkecil ke terbesar.",
+          "82 tidak terdapat pada posisi tengah data ganjil n = 9 tersebut.",
+          "84 adalah data ke-7 setelah diurutkan, bukan nilai tengah."
+        ]
+      },
+      {
+        id: 4,
+        topik: "Statistik Deskriptif — Ukuran Penyebaran (Standar Deviasi)",
+        pertanyaan: `<p>Dua kelas eksperimen fisika (Kelas A dan Kelas B) memiliki nilai rata-rata post-test literasi sains yang identik, yaitu 78,5. Namun, standar deviasi Kelas A sebesar 3,2 sedangkan Kelas B sebesar 11,4. Interpretasi yang paling tepat tanpa perlu menghitung ulang data mentahnya adalah ....</p>`,
+        opsi: [
+          "Siswa di Kelas B memiliki kemampuan yang jauh lebih merata dibandingkan Kelas A",
+          "Nilai tertinggi pasti berada di Kelas A karena standar deviasinya kecil",
+          "Sebaran skor siswa di Kelas A lebih homogen dan mengumpul di sekitar rata-rata dibanding Kelas B",
+          "Kelas B mengalami peningkatan hasil belajar yang lebih signifikan daripada Kelas A",
+          "Rata-rata Kelas B tidak valid karena standar deviasinya melebihi angka 10"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Standar deviasi (simpangan baku) mengukur tingkat penyebaran data terhadap nilai rata-ratanya. Semakin kecil standar deviasi (Kelas A = 3,2 < Kelas B = 11,4), semakin homogen (seragam) data tersebut mengumpul di sekitar mean.",
+        alasanSalah: [
+          "Terbalik: standar deviasi Kelas B (11,4) jauh lebih besar sehingga kemampuan siswanya justru lebih beragam/heterogen.",
+          "Standar deviasi yang besar di Kelas B justru memungkinkan rentang skor ekstrem (termasuk nilai tertinggi) berada di Kelas B.",
+          "",
+          "Peningkatan hasil belajar tidak dapat disimpulkan hanya dari standar deviasi post-test, terlebih rata-rata post-test kedua kelas identik (78,5).",
+          "Besarnya standar deviasi di atas 10 sama sekali tidak membatalkan kevalidan perhitungan nilai rata-rata."
+        ]
+      },
+      {
+        id: 5,
+        topik: "Statistik Deskriptif — Visualisasi Distribusi Frekuensi",
+        pertanyaan: `<p>Seorang peneliti pendidikan fisika ingin menyajikan distribusi frekuensi skor kemampuan pemecahan masalah fisika (data kontinu yang dikelompokkan dalam interval kelas 41–50, 51–60, hingga 91–100) dari 120 siswa agar tampak bentuk kurva sebarannya. Jenis grafik yang paling tepat digunakan adalah ....</p>`,
+        opsi: [
+          "Diagram Lingkaran (Pie Chart)",
+          "Histogram",
+          "Diagram Pencar (Scatter Plot)",
+          "Diagram Batang Terpisah (Bar Chart)",
+          "Peta Kontur"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Histogram adalah grafik batang berimpit yang paling tepat untuk menampilkan distribusi frekuensi data kuantitatif kontinu yang telah dikelompokkan ke dalam interval kelas sehingga bentuk sebaran/kurvanya terlihat jelas.",
+        alasanSalah: [
+          "Diagram lingkaran (pie chart) digunakan untuk proporsi/persentase data kategorik, bukan bentuk kurva distribusi interval kontinu.",
+          "",
+          "Diagram pencar (scatter plot) digunakan untuk melihat pola hubungan antara dua variabel numerik (X dan Y).",
+          "Diagram batang terpisah (bar chart) digunakan untuk data kategorik/diskrit, sedangkan interval kelas kontinu memakai batang berimpit (histogram).",
+          "Peta kontur digunakan untuk memvisualisasikan permukaan tiga dimensi pada bidang dua dimensi, bukan distribusi frekuensi satu variabel."
+        ]
+      },
+      {
+        id: 6,
+        topik: "Statistik Deskriptif — Visualisasi Boxplot",
+        pertanyaan: `<p>Dalam menganalisis skor pre-test dan post-test pemahaman konsep termodinamika menggunakan software statistik, peneliti menampilkan grafik Boxplot (diagram kotak-garis). Kegunaan utama dari visualisasi Boxplot adalah ....</p>`,
+        opsi: [
+          "Menguji signifikansi perbedaan rata-rata antara dua kelompok sampel",
+          "Menunjukkan tren perubahan variabel terhadap waktu secara berkesinambungan",
+          "Menampilkan ringkasan lima angka (minimum, Q1, median, Q3, maksimum) serta mendeteksi pencilan (outlier)",
+          "Menghitung koefisien korelasi linier antara motivasi belajar dan hasil belajar fisika",
+          "Menentukan jumlah sampel minimal dalam penelitian eksperimen semu"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Boxplot berfungsi untuk menggambarkan sebaran data melalui lima ukuran ringkasan (nilai minimum, kuartil 1, median/kuartil 2, kuartil 3, nilai maksimum) sekaligus mengidentifikasi keberadaan pencilan (outlier).",
+        alasanSalah: [
+          "Boxplot adalah visualisasi statistik deskriptif berbasis kuartil, bukan uji hipotesis inferensial untuk signifikansi rata-rata.",
+          "Tren perubahan berkesinambungan terhadap waktu lebih tepat disajikan menggunakan grafik garis (line chart / time series).",
+          "",
+          "Koefisien korelasi linier divisualisasikan dengan scatter plot dan dihitung melalui analisis korelasi Pearson, bukan boxplot.",
+          "Penentuan ukuran sampel minimal dilakukan melalui analisis daya uji (power analysis) atau rumus sampling, bukan dari boxplot."
+        ]
+      },
+
+      // ==================== Uji Prasyarat: Normalitas (Soal 7–12) ====================
+      {
+        id: 7,
+        topik: "Uji Prasyarat — Uji Normalitas Shapiro-Wilk",
+        pertanyaan: `<p>Perhatikan ringkasan luaran uji normalitas Shapiro-Wilk pada skor N-Gain kelas eksperimen fisika berikut: <strong>Statistic = 0,958; df = 28; Sig. = 0,312</strong>. Dengan menggunakan taraf signifikansi &alpha; = 0,05, kesimpulan yang tepat adalah ....</p>`,
+        opsi: [
+          "Data tidak berdistribusi normal karena nilai Sig. > 0,05",
+          "Data berdistribusi normal karena nilai Sig. (0,312) > 0,05",
+          "Data tidak berdistribusi normal karena nilai Statistic mendekati 1",
+          "Jumlah sampel terlalu kecil sehingga uji Shapiro-Wilk tidak dapat disimpulkan",
+          "Hipotesis nol ditolak karena nilai signifikansi lebih besar dari taraf nyata"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Pada uji normalitas Shapiro-Wilk, H₀ menyatakan data berdistribusi normal. Karena nilai Sig. (p-value) = 0,312 > 0,05, maka H₀ diterima, artinya data berdistribusi normal.",
+        alasanSalah: [
+          "Kriteria keputusan terbalik: nilai Sig. > 0,05 pada uji normalitas berarti data berdistribusi normal, bukan tidak normal.",
+          "",
+          "Nilai statistik Shapiro-Wilk (W) yang semakin mendekati 1 justru menandakan kesesuaian yang tinggi dengan distribusi normal.",
+          "Uji Shapiro-Wilk justru sangat tepat dan direkomendasikan untuk ukuran sampel kecil seperti df = 28 (< 50).",
+          "Apabila nilai signifikansi lebih besar dari taraf nyata α (0,312 > 0,05), maka hipotesis nol (H₀) diterima/gagal ditolak, bukan ditolak."
+        ]
+      },
+      {
+        id: 8,
+        topik: "Uji Prasyarat — Interpretasi Uji Normalitas",
+        pertanyaan: `<p>Pada tabel output uji normalitas Shapiro-Wilk untuk data keterampilan proses sains siswa diperoleh nilai <strong>df = 25</strong> dan <strong>Sig. = 0,014</strong>. Apabila peneliti menetapkan taraf signifikansi &alpha; = 0,05, keputusan pembacaan data yang benar adalah ....</p>`,
+        opsi: [
+          "Sig. (0,014) < 0,05, maka H0 ditolak sehingga data dinyatakan tidak berdistribusi normal",
+          "Sig. (0,014) < 0,05, maka H0 diterima sehingga data berdistribusi normal",
+          "Nilai 0,014 menunjukkan galat pengukuran praktikum sebesar 1,4%",
+          "Data tetap normal asalkan nilai df lebih kecil dari 30",
+          "Harus mengganti taraf signifikansi menjadi α = 0,01 agar data menjadi normal"
+        ],
+        kunci: 0, // A
+        pembahasanBenar: "Jika nilai signifikansi (p-value) kurang dari α = 0,05 (0,014 < 0,05), maka H₀ ditolak dan H₁ diterima, yang berarti sebaran data menyimpang secara signifikan dari distribusi normal (data tidak berdistribusi normal).",
+        alasanSalah: [
+          "",
+          "Nilai Sig. < 0,05 membuat H₀ ditolak (data tidak normal), bukan H₀ diterima.",
+          "Angka Sig. = 0,014 adalah p-value pengujian hipotesis normalitas, bukan persentase galat alat praktikum.",
+          "Ukuran df < 30 tidak menjadikan data otomatis normal ketika hasil uji Shapiro-Wilk sudah menunjukkan Sig. < 0,05.",
+          "Mengubah taraf α setelah melihat hasil uji untuk memaksakan hasil normal merupakan praktik p-hacking yang menyalahi etika metodologi."
+        ]
+      },
+      {
+        id: 9,
+        topik: "Uji Prasyarat — Tujuan Uji Kolmogorov-Smirnov & Shapiro-Wilk",
+        pertanyaan: `<p>Dalam analisis data kuantitatif penelitian pendidikan fisika, pengujian statistik menggunakan metode Kolmogorov-Smirnov maupun Shapiro-Wilk memiliki tujuan utama untuk ....</p>`,
+        opsi: [
+          "Mengetahui kesamaan varians antara kelompok kontrol dan kelompok eksperimen",
+          "Menguji apakah hubungan antara dua variabel fisika bersifat linier atau kuadratik",
+          "Memeriksa apakah data sampel berasal dari populasi yang berdistribusi normal",
+          "Mengukur besarnya pengaruh model pembelajaran terhadap hasil belajar siswa",
+          "Membandingkan median dua kelompok data yang tidak berpasangan"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Baik uji Kolmogorov-Smirnov maupun Shapiro-Wilk merupakan uji prasyarat analisis (goodness of fit) yang bertujuan memeriksa kenormalan distribusi data sampel.",
+        alasanSalah: [
+          "Kesamaan varians antarkelompok diuji menggunakan uji homogenitas seperti Uji Levene atau Uji Bartlett.",
+          "Kelinieran hubungan dua variabel diuji menggunakan uji linieritas (Test for Linearity / Deviation from Linearity).",
+          "",
+          "Besarnya pengaruh perlakuan diukur menggunakan uji hipotesis (uji-t/ANOVA) beserta ukuran efek (effect size), bukan uji normalitas.",
+          "Perbandingan dua kelompok independen non-parametrik dilakukan menggunakan Uji Mann-Whitney U, bukan K-S satu sampel atau Shapiro-Wilk."
+        ]
+      },
+      {
+        id: 10,
+        topik: "Uji Prasyarat — Urgensi Asumsi Normalitas",
+        pertanyaan: `<p>Mengapa pemenuhan asumsi normalitas menjadi krusial sebelum peneliti memutuskan menggunakan uji-t atau ANOVA dalam penelitian eksperimen pendidikan fisika?</p>`,
+        opsi: [
+          "Karena uji parametrik mengasumsikan parameter populasi (mean dan varians) dapat merepresentasikan sebaran data secara akurat",
+          "Karena data yang tidak normal tidak dapat dihitung nilai rata-rata dan persentasenya",
+          "Karena instrumen tes fisika hanya valid jika skornya membentuk kurva lonceng sempurna",
+          "Karena penelitian eksperimen wajib menggunakan sampel lebih dari 100 siswa",
+          "Karena uji non-parametrik tidak diakui dalam publikasi jurnal pendidikan fisika"
+        ],
+        kunci: 0, // A
+        pembahasanBenar: "Uji statistik parametrik (seperti uji-t dan ANOVA) dibangun di atas asumsi distribusi normal sehingga parameter mean dan varians/standar deviasi menjadi ukuran pemusatan dan penyebaran yang akurat serta distribusi sampling statistik ujinya valid.",
+        alasanSalah: [
+          "",
+          "Data yang tidak normal tetap bisa dihitung rata-ratanya secara aritmetis, hanya saja mean menjadi kurang representatif dibanding median.",
+          "Validitas instrumen ditentukan oleh ketepatan mengukur konstruk/materi, bukan semata-mata bentuk skor yang harus lonceng sempurna.",
+          "Penelitian eksperimen kelas fisika lazim melibatkan ukuran sampel sekitar 20–40 siswa per kelas, tidak wajib > 100 siswa.",
+          "Uji non-parametrik (seperti Mann-Whitney atau Kruskal-Wallis) sepenuhnya sah dan diakui secara ilmiah ketika asumsi parametrik tidak terpenuhi."
+        ]
+      },
+      {
+        id: 11,
+        topik: "Uji Prasyarat — Pemilihan Uji Normalitas Sampel Kecil",
+        pertanyaan: `<p>Seorang mahasiswa menyusun skripsi dengan melibatkan <strong>24 siswa</strong> pada kelas eksperimen dan <strong>22 siswa</strong> pada kelas kontrol. Untuk menguji normalitas data masing-masing kelompok, teknik uji normalitas yang paling direkomendasikan karena memiliki kekuatan uji (<em>statistical power</em>) lebih tinggi pada sampel kecil (<em>n</em> &lt; 50) adalah ....</p>`,
+        opsi: [
+          "Uji Levene",
+          "Uji Shapiro-Wilk",
+          "Uji Durbin-Watson",
+          "Uji Bartlett",
+          "Uji Spearman Rank"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Uji Shapiro-Wilk dirancang khusus dan memiliki kekuatan uji (statistical power) paling tinggi untuk mendeteksi ketidaknormalan pada ukuran sampel kecil hingga menengah (umumnya n < 50).",
+        alasanSalah: [
+          "Uji Levene digunakan untuk menguji homogenitas varians antarkelompok, bukan uji normalitas.",
+          "",
+          "Uji Durbin-Watson digunakan untuk mendeteksi autokorelasi residual pada analisis regresi deret waktu.",
+          "Uji Bartlett adalah uji homogenitas varians, bukan uji normalitas.",
+          "Uji Spearman Rank adalah teknik korelasi non-parametrik untuk dua variabel."
+        ]
+      },
+      {
+        id: 12,
+        topik: "Uji Prasyarat — Kaidah Keputusan Uji Normalitas",
+        pertanyaan: `
+          <p>Perhatikan pernyataan berikut terkait pengambilan keputusan uji normalitas pada taraf kepercayaan 95% (&alpha; = 0,05):</p>
+          <p>
+            (1) Jika nilai p-value &gt; 0,05, maka data berdistribusi normal.<br/>
+            (2) Jika nilai p-value &lt; 0,05, maka data berdistribusi normal.<br/>
+            (3) Jika nilai p-value &le; 0,05, maka data tidak berdistribusi normal.<br/>
+            (4) Jika nilai p-value &ge; 0,05, maka hipotesis nol (H0) ditolak.
+          </p>
+          <p>Pernyataan yang benar ditunjukkan oleh nomor ....</p>
+        `,
+        opsi: [
+          "(1) dan (2)",
+          "(1) dan (3)",
+          "(2) dan (3)",
+          "(2) dan (4)",
+          "(3) dan (4)"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Pada uji normalitas, H₀ berbunyi 'data berdistribusi normal'. Jika p-value > 0,05 maka H₀ diterima sehingga data berdistribusi normal (pernyataan 1 benar); sebaliknya jika p-value ≤ 0,05 maka H₀ ditolak sehingga data tidak berdistribusi normal (pernyataan 3 benar).",
+        alasanSalah: [
+          "Pernyataan (2) salah karena p-value < 0,05 berarti H₀ ditolak (data tidak normal).",
+          "",
+          "Pernyataan (2) salah karena bertentangan langsung dengan pernyataan (3).",
+          "Baik pernyataan (2) maupun (4) salah; saat p-value ≥ 0,05 seharusnya H₀ diterima, bukan ditolak.",
+          "Pernyataan (4) salah karena p-value ≥ 0,05 menghasilkan keputusan gagal menolak/menerima H₀."
+        ]
+      },
+
+      // ==================== Uji Prasyarat: Homogenitas & Linieritas (Soal 13–17) ====================
+      {
+        id: 13,
+        topik: "Uji Prasyarat — Uji Homogenitas Levene",
+        pertanyaan: `<p>Hasil luaran <em>Levene's Test of Equality of Error Variances</em> untuk skor post-test penguasaan konsep optika geometri antara kelas eksperimen dan kelas kontrol menunjukkan nilai <strong>F = 1,428</strong> dengan <strong>Sig. = 0,237</strong>. Berdasarkan hasil tersebut dapat disimpulkan bahwa ....</p>`,
+        opsi: [
+          "Varians kedua kelompok tidak homogen karena Sig. > 0,05",
+          "Varians kedua kelompok homogen karena Sig. (0,237) > 0,05",
+          "Terdapat perbedaan rata-rata hasil belajar optika yang signifikan antar kelompok",
+          "Data kedua kelompok berdistribusi normal pada taraf α = 0,05",
+          "Uji-t tidak dapat dilanjutkan karena nilai F lebih besar dari 1"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Pada uji homogenitas Levene, H₀ menyatakan varians antarkelompok adalah sama (homogen). Karena nilai Sig. = 0,237 > 0,05, maka H₀ diterima sehingga varians kedua kelompok dinyatakan homogen.",
+        alasanSalah: [
+          "Kriteria keputusan terbalik: nilai Sig. > 0,05 menunjukkan varians homogen, bukan tidak homogen.",
+          "",
+          "Levene's Test hanya menguji kesamaan varians (keragaman), bukan perbedaan rata-rata hasil belajar.",
+          "Kenormalan distribusi diuji melalui Shapiro-Wilk atau Kolmogorov-Smirnov, bukan Levene's Test.",
+          "Nilai F = 1,428 dengan Sig. 0,237 > 0,05 tidak signifikan menolak homogenitas, sehingga uji-t sangat layak dilanjutkan."
+        ]
+      },
+      {
+        id: 14,
+        topik: "Uji Prasyarat — Pembacaan Baris Equal Variances Assumed",
+        pertanyaan: `<p>Dalam output <em>Independent Samples Test</em> di SPSS, baris <strong>'Equal variances assumed'</strong> digunakan sebagai dasar pengambilan keputusan uji-t apabila hasil <em>Levene's Test for Equality of Variances</em> menunjukkan ....</p>`,
+        opsi: [
+          "Nilai Sig. lebih kecil dari 0,05",
+          "Nilai Sig. lebih besar dari 0,05",
+          "Nilai t hitung lebih besar dari t tabel",
+          "Nilai Mean Difference bernilai positif",
+          "Nilai derajat kebebasan (df) bernilai genap"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Baris 'Equal variances assumed' (asumsi varians sama/homogen) dipilih apabila nilai signifikansi pada Levene's Test > 0,05. Sebaliknya jika Sig. ≤ 0,05 (varians tidak homogen), digunakan baris 'Equal variances not assumed' (koreksi Welch).",
+        alasanSalah: [
+          "Jika Sig. Levene < 0,05 berarti varians tidak homogen, sehingga harus membaca baris 'Equal variances not assumed'.",
+          "",
+          "Perbandingan t hitung dengan t tabel dipakai untuk keputusan uji hipotesis perbedaan rata-rata, bukan memilih baris asumsi varians.",
+          "Tanda positif/negatif Mean Difference hanya menunjukkan arah selisih rata-rata kelompok pertama terhadap kelompok kedua.",
+          "Genap atau ganjilnya df bergantung pada jumlah subjek sampel, bukan syarat homogenitas varians."
+        ]
+      },
+      {
+        id: 15,
+        topik: "Uji Prasyarat — Uji Linieritas (Deviation from Linearity)",
+        pertanyaan: `<p>Seorang peneliti menguji hubungan antara minat belajar fisika (X) dengan prestasi belajar fisika (Y). Hasil tabel ANOVA output uji linieritas menunjukkan baris <strong>'Deviation from Linearity'</strong> memiliki nilai <strong>F = 0,895</strong> dengan <strong>Sig. = 0,564</strong>. Pada &alpha; = 0,05, kesimpulan yang tepat adalah ....</p>`,
+        opsi: [
+          "Tidak terdapat hubungan yang linier antara X dan Y karena Sig. > 0,05",
+          "Terdapat hubungan yang linier secara signifikan antara X dan Y karena nilai Sig. Deviation from Linearity (0,564) > 0,05",
+          "Hubungan antara X dan Y berbentuk kurva eksponensial",
+          "Korelasi antara minat dan prestasi belajar sangat lemah",
+          "Data harus ditransformasi ke bentuk logaritma terlebih dahulu"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Dalam uji linieritas di SPSS, syarat hubungan dikatakan linier adalah apabila nilai Sig. pada baris 'Deviation from Linearity' > 0,05, yang berarti penyimpangan data dari model garis lurus tidak signifikan.",
+        alasanSalah: [
+          "Terbalik: pada baris Deviation from Linearity, Sig. > 0,05 justru membuktikan penyimpangan dari garis lurus tidak bermakna (hubungan linier).",
+          "",
+          "Jika hubungan berbentuk eksponensial melengkung tajam, maka Deviation from Linearity akan signifikan (Sig. < 0,05).",
+          "Uji Deviation from Linearity hanya menguji bentuk kelurusan pola hubungan, belum menyatakan lemah-kuatnya koefisien korelasi r.",
+          "Karena asumsi linieritas sudah terpenuhi (Sig. 0,564 > 0,05), transformasi logaritma tidak diperlukan."
+        ]
+      },
+      {
+        id: 16,
+        topik: "Uji Prasyarat — Fungsi Uji Linieritas Regresi",
+        pertanyaan: `<p>Uji linieritas dalam analisis regresi sederhana pada penelitian pendidikan fisika berfungsi sebagai uji prasyarat untuk memastikan bahwa ....</p>`,
+        opsi: [
+          "Variabel bebas dan variabel terikat memiliki satuan pengukuran yang identik",
+          "Perubahan pada variabel prediktor (X) diikuti oleh perubahan variabel kriterium (Y) secara proporsional membentuk garis lurus",
+          "Tidak terjadi multikolinearitas antar indikator soal tes fisika",
+          "Nilai residu penelitian memiliki rata-rata sama dengan satu",
+          "Sampel diambil menggunakan teknik cluster random sampling"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Uji linieritas memastikan bahwa pola hubungan antara variabel bebas/prediktor (X) dan variabel terikat/kriterium (Y) mengikuti model garis lurus (linier) sehingga layak dimodelkan dengan persamaan regresi linier sederhana.",
+        alasanSalah: [
+          "Regresi linier tidak mensyaratkan satuan X dan Y identik (misalnya X dalam jam belajar dan Y dalam skor nilai fisika).",
+          "",
+          "Multikolinearitas hanya diuji pada regresi berganda yang memiliki dua atau lebih variabel bebas.",
+          "Dalam asumsi regresi klasik, nilai harapan rata-rata residual adalah nol (0), bukan satu.",
+          "Teknik pengambilan sampel berkaitan dengan desain sampling, bukan fungsi matematis dari uji linieritas."
+        ]
+      },
+      {
+        id: 17,
+        topik: "Uji Prasyarat — Fungsi Utama Uji Homogenitas",
+        pertanyaan: `<p>Fungsi utama dilakukannya uji homogenitas varians sebelum membandingkan skor hasil belajar fisika antar kelas adalah untuk ....</p>`,
+        opsi: [
+          "Membuktikan bahwa kemampuan awal siswa sebelum perlakuan sudah sama persis",
+          "Memastikan bahwa perbedaan yang ditemukan pada uji komparatif benar-benar berasal dari perbedaan rata-rata antar kelompok, bukan akibat ketimpangan keragaman varians",
+          "Mengukur tingkat validitas butir soal pilihan ganda fisika",
+          "Mengetahui apakah data pre-test berkorelasi dengan data post-test",
+          "Menghilangkan data pencilan (outlier) secara otomatis dari sampel"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Uji homogenitas memastikan bahwa kelompok-kelompok yang dibandingkan memiliki tingkat keragaman (varians) yang setara, sehingga estimasi galat baku gabungan valid dan kesimpulan perbedaan rata-rata menjadi adil serta tidak bias.",
+        alasanSalah: [
+          "Kesetaraan rata-rata kemampuan awal diuji melalui uji beda rata-rata pre-test, bukan uji homogenitas varians semata.",
+          "",
+          "Validitas butir soal diuji menggunakan korelasi skor butir-total atau analisis faktor/Rasch, bukan uji homogenitas varians kelas.",
+          "Hubungan pre-test dan post-test diuji menggunakan analisis korelasi, bukan uji homogenitas.",
+          "Uji homogenitas hanya mengevaluasi kesamaan varians dan tidak menghapus data outlier secara otomatis."
+        ]
+      },
+
+      // ==================== Uji Komparatif: Uji-t & ANOVA (Soal 18–25) ====================
+      {
+        id: 18,
+        topik: "Uji Komparatif — Independent Sample t-Test",
+        pertanyaan: `<p>Peneliti membandingkan keterampilan berpikir kritis siswa antara Kelas XI-1 yang diajar menggunakan model <em>Problem Based Learning</em> (<em>n</em> = 32) dan Kelas XI-2 yang diajar menggunakan model <em>Direct Instruction</em> (<em>n</em> = 30). Kedua kelompok berasal dari subjek yang berbeda dan data berdistribusi normal serta homogen. Teknik uji hipotesis yang tepat adalah ....</p>`,
+        opsi: [
+          "Paired Sample t-Test",
+          "One Sample t-Test",
+          "Independent Sample t-Test",
+          "One-Way ANOVA",
+          "Chi-Square Test"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Independent Sample t-Test digunakan untuk menguji perbedaan rata-rata dua kelompok sampel yang tidak saling berpasangan (subjek berbeda antara Kelas XI-1 dan XI-2) dengan asumsi normalitas dan homogenitas terpenuhi.",
+        alasanSalah: [
+          "Paired Sample t-Test hanya untuk dua pengukuran berpasangan pada subjek yang sama.",
+          "One Sample t-Test hanya membandingkan rata-rata satu kelompok terhadap suatu nilai patokan/konstanta.",
+          "",
+          "One-Way ANOVA digunakan untuk membandingkan tiga kelompok atau lebih, meski untuk 2 kelompok setara F = t² namun uji baku 2 kelompok adalah Independent Sample t-Test.",
+          "Chi-Square Test digunakan untuk data kategorik (frekuensi kontingensi), bukan membandingkan rata-rata skor interval/rasio."
+        ]
+      },
+      {
+        id: 19,
+        topik: "Uji Komparatif — Paired Sample t-Test",
+        pertanyaan: `<p>Untuk mengetahui efektivitas penggunaan simulasi PhET pada materi Listrik Dinamis, seorang guru fisika mengukur skor pemahaman konsep siswa satu kelas sebelum perlakuan (pre-test) dan sesudah perlakuan (post-test). Jika data selisih berdistribusi normal, uji statistik yang tepat adalah ....</p>`,
+        opsi: [
+          "Independent Sample t-Test",
+          "Paired Sample t-Test",
+          "One Sample t-Test",
+          "Two-Way ANOVA",
+          "Regresi Linier Berganda"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Paired Sample t-Test (uji-t berpasangan/dependen) digunakan untuk membandingkan dua rata-rata pengukuran dari kelompok subjek yang sama pada dua kondisi/waktu berbeda (pre-test dan post-test dalam satu kelas).",
+        alasanSalah: [
+          "Independent Sample t-Test keliru karena skor pre-test dan post-test berasal dari siswa yang sama (saling berpasangan).",
+          "",
+          "One Sample t-Test hanya membandingkan satu set skor terhadap satu nilai acuan tunggal.",
+          "Two-Way ANOVA digunakan untuk menguji pengaruh dua faktor variabel bebas kategorik beserta interaksinya.",
+          "Regresi Linier Berganda digunakan untuk memprediksi satu variabel terikat dari dua atau lebih variabel bebas kontinu."
+        ]
+      },
+      {
+        id: 20,
+        topik: "Uji Komparatif — One Sample t-Test",
+        pertanyaan: `<p>Kriteria Ketuntasan Minimal (KKM) mata pelajaran Fisika di SMA Negeri 1 ditetapkan sebesar <strong>75</strong>. Seorang peneliti menguji apakah rata-rata nilai post-test fisika di kelas eksperimen (<em>n</em> = 35, rata-rata = 81,4) secara signifikan melampaui nilai KKM 75 tersebut. Jenis uji statistik yang digunakan adalah ....</p>`,
+        opsi: [
+          "One Sample t-Test",
+          "Independent Sample t-Test",
+          "Paired Sample t-Test",
+          "One-Way ANOVA",
+          "Uji Korelasi Pearson"
+        ],
+        kunci: 0, // A
+        pembahasanBenar: "One Sample t-Test digunakan untuk membandingkan nilai rata-rata dari satu kelompok sampel tunggal terhadap suatu nilai konstanta/standar acuan tertentu yang telah ditetapkan (seperti KKM = 75).",
+        alasanSalah: [
+          "",
+          "Independent Sample t-Test membutuhkan dua kelompok sampel terpisah, sedangkan di sini hanya ada satu kelas eksperimen dibanding konstanta KKM.",
+          "Paired Sample t-Test membutuhkan dua pengukuran berpasangan pada tiap siswa, bukan satu skor post-test terhadap KKM.",
+          "One-Way ANOVA membutuhkan tiga atau lebih kelompok sampel yang dibandingkan.",
+          "Korelasi Pearson menguji hubungan dua variabel, bukan menguji apakah rata-rata melampaui nilai KKM."
+        ]
+      },
+      {
+        id: 21,
+        topik: "Uji Komparatif — Uji Kesetaraan Kemampuan Awal",
+        pertanyaan: `<p>Sebelum menerapkan perlakuan pada dua kelas berbeda (Kelas Kontrol dan Kelas Eksperimen), peneliti ingin memastikan apakah kemampuan awal (skor pre-test) siswa di kedua kelas tersebut setara atau berbeda secara signifikan. Karena membandingkan skor pre-test dari dua kelompok siswa yang berbeda, uji yang digunakan adalah ....</p>`,
+        opsi: [
+          "Paired Sample t-Test",
+          "One Sample t-Test",
+          "Independent Sample t-Test",
+          "Regresi Sederhana",
+          "Uji Wilcoxon Signed-Rank"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Meskipun datanya berupa skor pre-test, objek yang dibandingkan adalah dua kelompok siswa yang berbeda (Kelas Kontrol vs Kelas Eksperimen), sehingga kedua sampel bersifat independen dan diuji menggunakan Independent Sample t-Test.",
+        alasanSalah: [
+          "Paired Sample t-Test sering keliru dipilih karena melihat kata 'pre-test', padahal yang dibandingkan bukan pre-test vs post-test satu kelas melainkan dua kelas berbeda.",
+          "One Sample t-Test hanya untuk satu kelas terhadap nilai konstanta tertentu.",
+          "",
+          "Regresi sederhana memodelkan pengaruh variabel X terhadap Y, bukan menguji kesetaraan rata-rata dua kelas.",
+          "Wilcoxon Signed-Rank adalah uji non-parametrik untuk dua sampel berpasangan, bukan dua kelas independen."
+        ]
+      },
+      {
+        id: 22,
+        topik: "Uji Komparatif — Keputusan Independent Sample t-Test",
+        pertanyaan: `<p>Pada pengujian perbedaan hasil belajar fisika menggunakan <em>Independent Sample t-Test</em> (uji dua pihak, &alpha; = 0,05, df = 58), diperoleh nilai <strong>t_hitung = 2,645</strong> dan <strong>p-value (Sig. 2-tailed) = 0,011</strong> (diketahui <strong>t_tabel = 2,002</strong>). Keputusan pengujian hipotesis yang tepat adalah ....</p>`,
+        opsi: [
+          "H0 diterima karena p-value < 0,05",
+          "H0 ditolak karena t_hitung (2,645) > t_tabel (2,002) dan Sig. (0,011) < 0,05, artinya ada perbedaan signifikan",
+          "H0 diterima karena t_hitung lebih besar dari t_tabel",
+          "Tidak dapat disimpulkan karena nilai df melebihi 50",
+          "Perlakuan tidak memberikan perbedaan yang signifikan antar kelas"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Kriteria penolakan H₀ pada uji-t dua pihak adalah |t_hitung| > t_tabel atau Sig. (2-tailed) < 0,05. Karena 2,645 > 2,002 dan 0,011 < 0,05, maka H₀ ditolak, artinya terdapat perbedaan rata-rata hasil belajar yang signifikan.",
+        alasanSalah: [
+          "Ketika p-value < 0,05, keputusan yang benar adalah menolak H₀, bukan menerima H₀.",
+          "",
+          "Ketika |t_hitung| > t_tabel, statistik hitung jatuh di daerah kritis sehingga H₀ ditolak, bukan diterima.",
+          "Uji-t berlaku untuk berapa pun nilai df (semakin besar df justru semakin mendekati distribusi normal baku).",
+          "Karena H₀ ditolak (p = 0,011 < 0,05), perlakuan terbukti memberikan perbedaan yang signifikan antar kelas."
+        ]
+      },
+      {
+        id: 23,
+        topik: "Uji Komparatif — Batas Jumlah Kelompok Uji-t",
+        pertanyaan: `<p>Keterbatasan utama dari pengujian hipotesis komparatif menggunakan teknik uji-t (<em>t-test</em>) adalah jumlah maksimal kelompok atau perlakuan yang dapat dibandingkan secara langsung dalam satu kali pengujian hanya sebanyak ....</p>`,
+        opsi: [
+          "1 kelompok",
+          "2 kelompok",
+          "3 kelompok",
+          "4 kelompok",
+          "Tidak terbatas"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Uji-t komparatif antarkelompok hanya dirancang untuk membandingkan maksimal 2 kelompok rata-rata dalam satu pengujian. Jika membandingkan lebih dari 2 kelompok (misal 3 atau 4 model pembelajaran), peneliti harus menggunakan ANOVA agar terhindar dari peningkatan galat Tipe I.",
+        alasanSalah: [
+          "Uji-t independen maupun berpasangan dapat membandingkan 2 kelompok data, bukan terbatas hanya 1 kelompok.",
+          "",
+          "Membandingkan 3 kelompok secara serentak sudah memerlukan teknik One-Way ANOVA, bukan satu kali uji-t.",
+          "Membandingkan 4 kelompok secara serentak wajib menggunakan ANOVA, bukan uji-t.",
+          "Jumlah kelompok pada uji-t terbatas maksimal 2 kelompok per pengujian."
+        ]
+      },
+      {
+        id: 24,
+        topik: "Uji Komparatif — Pemilihan ANOVA Tiga Kelompok",
+        pertanyaan: `<p>Seorang dosen pendidikan fisika membandingkan efektivitas tiga metode praktikum (Praktikum Riil, Praktikum Virtual PhET, dan Praktikum Hibrida) terhadap penguasaan konsep gelombang pada tiga kelas yang berbeda. Teknik analisis statistik parametrik yang paling tepat untuk membandingkan ketiga kelompok tersebut secara serentak adalah ....</p>`,
+        opsi: [
+          "Independent Sample t-Test dilakukan tiga kali berturut-turut",
+          "Paired Sample t-Test",
+          "Analysis of Variance (ANOVA)",
+          "Korelasi Product Moment Pearson",
+          "Regresi Linier Sederhana"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "ANOVA (Analysis of Variance) adalah teknik parametrik yang tepat untuk menguji perbedaan rata-rata lebih dari dua kelompok sampel independen (≥ 3 kelompok) secara simultan dengan tetap menjaga taraf galat Tipe I.",
+        alasanSalah: [
+          "Melakukan uji-t berulang kali antar pasangan kelompok menyebabkan inflasi peluang kesalahan Tipe I (familywise error).",
+          "Paired Sample t-Test hanya untuk 2 pengukuran berpasangan pada subjek yang sama.",
+          "",
+          "Korelasi Pearson mengukur keeratan hubungan dua variabel kontinu, bukan perbandingan tiga metode praktikum.",
+          "Regresi linier sederhana memodelkan prediksi variabel Y dari satu variabel kontinu X."
+        ]
+      },
+      {
+        id: 25,
+        topik: "Uji Komparatif — Konsep Rasio F pada ANOVA",
+        pertanyaan: `<p>Dalam uji <em>Analysis of Variance</em> (ANOVA), nilai rasio F hitung diperoleh dengan cara membandingkan dua sumber keragaman data, yaitu ....</p>`,
+        opsi: [
+          "Rata-rata kelompok tertinggi dibagi rata-rata kelompok terendah",
+          "Varians antar kelompok (Between Groups) dibagi varians dalam kelompok (Within Groups)",
+          "Jumlah kuadrat total dibagi derajat kebebasan galat",
+          "Standar deviasi pre-test dibagi standar deviasi post-test",
+          "Nilai signifikansi dibagi taraf kepercayaan"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Statistik uji F pada ANOVA merupakan rasio antara Mean Square Between Groups (varians antarkelompok akibat perbedaan perlakuan) dibagi dengan Mean Square Within Groups (varians dalam kelompok / galat acak alami).",
+        alasanSalah: [
+          "F hitung tidak diperoleh dari pembagian langsung nilai mean tertinggi terhadap mean terendah.",
+          "",
+          "Jumlah kuadrat total dibagi df total menghasilkan varians total, bukan statistik rasio F ANOVA.",
+          "ANOVA tidak membagi standar deviasi pre-test dengan post-test.",
+          "Nilai signifikansi (p-value) justru diperoleh dari distribusi F setelah F hitung ditemukan, bukan pembentuk rumus F."
+        ]
+      },
+
+      // ==================== ANOVA Lanjutan & Post-Hoc (Soal 26–29) ====================
+      {
+        id: 26,
+        topik: "Uji Komparatif — One-Way ANOVA Satu Faktor",
+        pertanyaan: `<p>Peneliti menerapkan desain eksperimen untuk menguji pengaruh tiga variasi model pembelajaran (<em>Inquiry</em>, <em>Discovery</em>, dan <em>Project-Based Learning</em>) terhadap skor <em>Critical Thinking</em> (berpikir kritis) fisika siswa. Analisis statistik yang digunakan untuk menguji hipotesis utama tersebut adalah ....</p>`,
+        opsi: [
+          "One-Way ANOVA",
+          "Two-Way ANOVA",
+          "Paired t-Test",
+          "Korelasi Parsial",
+          "Regresi Logistik"
+        ],
+        kunci: 0, // A
+        pembahasanBenar: "Karena hanya terdapat satu variabel bebas kategorik (faktor model pembelajaran yang terdiri atas 3 kategori) dan satu variabel terikat numerik (skor critical thinking), teknik yang digunakan adalah One-Way ANOVA (ANOVA satu jalur).",
+        alasanSalah: [
+          "",
+          "Two-Way ANOVA digunakan apabila terdapat dua variabel bebas kategorik sekaligus (misalnya model pembelajaran dan kemampuan awal).",
+          "Paired t-Test hanya untuk dua pengukuran berpasangan pada satu kelompok subjek.",
+          "Korelasi parsial mengukur hubungan dua variabel kontinu dengan mengontrol variabel kontinu lainnya.",
+          "Regresi logistik digunakan ketika variabel terikat bersifat dikotomis/kategorik, bukan skor numerik."
+        ]
+      },
+      {
+        id: 27,
+        topik: "Uji Komparatif — Efek Interaksi Two-Way ANOVA",
+        pertanyaan: `<p>Sebuah penelitian menggunakan desain faktorial 2&times;2 untuk menguji pengaruh Model Pembelajaran (PBL vs Konvensional) dan Gender (Laki-laki vs Perempuan) terhadap kemampuan <em>Critical Thinking</em> (CT) fisika menggunakan <em>Two-Way ANOVA</em>. Pada tabel <em>Tests of Between-Subjects Effects</em>, baris interaksi <strong>'Model * Gender'</strong> menunjukkan nilai <strong>Sig. (p-value) = 0,284</strong>. Dengan &alpha; = 0,05, keputusan hipotesis yang tepat adalah ....</p>`,
+        opsi: [
+          "H0 ditolak, terdapat interaksi signifikan antara model pembelajaran dan gender terhadap CT",
+          "H0 diterima (gagal ditolak) karena p-value (0,284) > 0,05, artinya tidak terdapat efek interaksi yang signifikan antara model pembelajaran dan gender terhadap CT",
+          "Model pembelajaran tidak berpengaruh sama sekali terhadap kemampuan CT siswa",
+          "Kemampuan CT siswa laki-laki selalu lebih tinggi daripada siswa perempuan",
+          "Analisis harus diulang karena nilai p-value lebih besar dari 0,05"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Pada Two-Way ANOVA, kaidah keputusan berlaku konsisten: jika p-value > 0,05 (0,284 > 0,05) maka H₀ diterima (gagal ditolak), artinya tidak terdapat efek interaksi yang signifikan antara model pembelajaran dan gender terhadap kemampuan Critical Thinking.",
+        alasanSalah: [
+          "Nilai p-value = 0,284 lebih besar dari 0,05 sehingga H₀ gagal ditolak (tidak ada interaksi signifikan).",
+          "",
+          "Tidak signifikannya baris interaksi 'Model * Gender' tidak berarti efek utama Model Pembelajaran tidak berpengaruh; efek utama diuji pada baris tersendiri.",
+          "Baris interaksi p = 0,284 sama sekali tidak menunjukkan keunggulan rata-rata laki-laki atas perempuan.",
+          "Nilai p-value > 0,05 adalah hasil empiris pengujian hipotesis yang sah dan tidak berarti analisis salah atau harus diulang."
+        ]
+      },
+      {
+        id: 28,
+        topik: "Uji Komparatif — Tujuan Uji Lanjut (Post-Hoc Test)",
+        pertanyaan: `<p>Setelah melakukan analisis <em>One-Way ANOVA</em> terhadap empat model pembelajaran fisika dan diperoleh hasil bahwa nilai <strong>Sig. = 0,002 (&lt; 0,05)</strong>, langkah analisis lanjutan (<em>Post-Hoc Test</em>) wajib dilakukan oleh peneliti dengan tujuan untuk ....</p>`,
+        opsi: [
+          "Menguji kembali apakah data keempat kelompok berdistribusi normal",
+          "Mengetahui pasangan kelompok mana saja yang memiliki perbedaan rata-rata secara signifikan",
+          "Menghitung koefisien determinasi dari model pembelajaran",
+          "Menggabungkan keempat kelompok menjadi dua kelompok besar",
+          "Menentukan ukuran sampel minimum pada penelitian berikutnya"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Hasil ANOVA yang signifikan (Sig. < 0,05) hanya memberi tahu secara menyeluruh (omnibus) bahwa minimal ada satu pasang kelompok yang berbeda, tetapi belum menunjuk pasangan kelompok mana yang berbeda. Oleh karena itu diperlukan uji lanjut (Post-Hoc Test).",
+        alasanSalah: [
+          "Uji normalitas adalah uji prasyarat yang dilakukan sebelum ANOVA, bukan tujuan dari uji Post-Hoc.",
+          "",
+          "Besar pengaruh pada ANOVA diukur dengan Eta Squared (η²), bukan melalui uji perbandingan ganda Post-Hoc.",
+          "Uji Post-Hoc membandingkan pasangan antar keempat kelompok secara langsung tanpa meleburnya menjadi dua kelompok.",
+          "Penentuan ukuran sampel minimum merupakan bagian perencanaan desain riset (power analysis), bukan fungsi Post-Hoc."
+        ]
+      },
+      {
+        id: 29,
+        topik: "Uji Komparatif — Pemilihan Jenis Post-Hoc Varians Homogen",
+        pertanyaan: `<p>Dalam pengujian lanjut (<em>Post-Hoc Test</em>) setelah uji <em>One-Way ANOVA</em>, apabila hasil uji Levene sebelumnya menunjukkan bahwa varians antar kelompok bersifat homogen (<em>Equal Variances Assumed</em>), jenis uji lanjut yang lazim digunakan adalah ....</p>`,
+        opsi: [
+          "Uji Tukey HSD atau Scheffe",
+          "Uji Games-Howell",
+          "Uji Tamhane's T2",
+          "Uji Mann-Whitney U",
+          "Uji Kruskal-Wallis"
+        ],
+        kunci: 0, // A
+        pembahasanBenar: "Uji Tukey HSD, Bonferroni, dan Scheffe adalah uji Post-Hoc parametrik yang digunakan ketika asumsi homogenitas varians terpenuhi (Equal Variances Assumed).",
+        alasanSalah: [
+          "",
+          "Uji Games-Howell digunakan sebagai uji Post-Hoc ketika asumsi homogenitas varians TIDAK terpenuhi (Equal Variances Not Assumed).",
+          "Uji Tamhane's T2 juga digunakan khusus ketika varians antarkelompok tidak homogen.",
+          "Uji Mann-Whitney U adalah uji non-parametrik untuk membandingkan dua kelompok independen.",
+          "Uji Kruskal-Wallis adalah alternatif non-parametrik pengganti One-Way ANOVA ketika data tidak berdistribusi normal."
+        ]
+      },
+
+      // ==================== Korelasi Pearson & Regresi Linier (Soal 30–35) ====================
+      {
+        id: 30,
+        topik: "Korelasi & Regresi — Interpretasi Korelasi Pearson",
+        pertanyaan: `<p>Seorang peneliti menguji hubungan antara kemandirian belajar (X) dan hasil belajar fisika (Y) pada 40 siswa menggunakan korelasi <em>Pearson Product Moment</em>. Diperoleh nilai <strong>r_hitung = 0,642</strong> dengan <strong>p-value (Sig. 2-tailed) = 0,000</strong> (diketahui <strong>r_tabel pada &alpha; = 0,05 untuk N = 40 adalah 0,312</strong>). Kesimpulan yang paling tepat adalah ....</p>`,
+        opsi: [
+          "Tidak ada hubungan signifikan karena r_hitung < 1",
+          "Terdapat hubungan positif yang signifikan dan kuat antara kemandirian belajar dan hasil belajar fisika karena r_hitung (0,642) > r_tabel (0,312) dan p-value < 0,05",
+          "Terdapat hubungan negatif yang signifikan antara kedua variabel",
+          "Kemandirian belajar menyebabkan hasil belajar fisika meningkat sebesar 64,2%",
+          "Hubungan bersifat kebetulan karena nilai p-value sama dengan nol"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Korelasi dinyatakan signifikan karena |r_hitung| > r_tabel (0,642 > 0,312) dan p-value < 0,05. Tanda positif pada r = 0,642 menunjukkan arah hubungan positif (searah) dengan tingkat keeratan pada kategori kuat (0,60–0,799).",
+        alasanSalah: [
+          "Koefisien korelasi r memang berada pada rentang −1 hingga +1; signifikansi dinilai dari perbandingan terhadap r_tabel dan α, bukan harus > 1.",
+          "",
+          "Nilai r_hitung = +0,642 bertanda positif, sehingga hubungannya searah (positif), bukan negatif.",
+          "Korelasi tidak membuktikan sebab-akibat langsung, dan kontribusi varians ditentukan oleh r² = (0,642)² ≈ 41,2%, bukan 64,2%.",
+          "Penulisan Sig. = 0,000 di SPSS berarti p < 0,001 yang justru membuktikan hubungan sangat signifikan (bukan kebetulan)."
+        ]
+      },
+      {
+        id: 31,
+        topik: "Korelasi & Regresi — Makna Korelasi Negatif",
+        pertanyaan: `<p>Hasil analisis korelasi Pearson antara kecemasan menghadapi ujian fisika (X) dengan skor ujian akhir fisika (Y) menghasilkan nilai <strong>r_hitung = &minus;0,580 (p = 0,001)</strong>. Makna dari tanda negatif (&minus;) pada koefisien korelasi tersebut adalah ....</p>`,
+        opsi: [
+          "Perhitungan statistik mengalami kesalahan input data",
+          "Tidak terdapat hubungan sama sekali antara kecemasan dan skor ujian fisika",
+          "Hubungan berlawanan arah: semakin tinggi tingkat kecemasan siswa, semakin rendah skor ujian fisika yang diperoleh",
+          "Pengaruh kecemasan terhadap skor ujian sebesar -58%",
+          "Data kecemasan tidak memenuhi syarat skala interval/rasio"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Nilai koefisien korelasi Pearson (r) berkisar antara −1 hingga +1. Tanda negatif (−) menunjukkan arah korelasi terbalik (berlawanan arah): kenaikan pada variabel X (kecemasan) diikuti kecenderungan penurunan pada variabel Y (skor ujian fisika).",
+        alasanSalah: [
+          "Nilai r negatif sepenuhnya normal dan valid dalam statistika selama berada dalam rentang −1 ≤ r ≤ +1.",
+          "Ketiadaan hubungan ditunjukkan oleh r ≈ 0 dan p > 0,05, sedangkan r = −0,580 (p = 0,001) adalah korelasi yang signifikan.",
+          "",
+          "Proporsi keragaman yang dijelaskan adalah R² = (−0,580)² = 33,64% (selalu positif), bukan −58%.",
+          "Tanda negatif pada r menunjukkan arah kemiringan hubungan, bukan pelanggaran skala pengukuran data."
+        ]
+      },
+      {
+        id: 32,
+        topik: "Korelasi & Regresi — Perbedaan Korelasi vs Regresi",
+        pertanyaan: `<p>Perbedaan mendasar antara analisis korelasi Pearson dengan analisis regresi linier sederhana dalam penelitian pendidikan fisika terletak pada ....</p>`,
+        opsi: [
+          "Korelasi hanya untuk data kualitatif, sedangkan regresi untuk data kuantitatif",
+          "Korelasi hanya mengukur derajat/keeratan dan arah hubungan dua variabel, sedangkan regresi memodelkan pengaruh fungsional serta memprediksi nilai variabel terikat (Y) berdasarkan variabel bebas (X)",
+          "Korelasi menghasilkan nilai F hitung, sedangkan regresi hanya menghasilkan nilai t hitung",
+          "Regresi tidak memerlukan uji normalitas residu, sedangkan korelasi wajib",
+          "Korelasi membutuhkan minimal tiga variabel, sedangkan regresi cukup dua variabel"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Korelasi mengukur kekuatan (derajat keeratan) dan arah asosiasi simetris antar dua variabel, sedangkan regresi membentuk persamaan matematis fungsional (Ŷ = a + bX) untuk mengestimasi/memprediksi nilai variabel terikat Y dari perubahan nilai variabel bebas X.",
+        alasanSalah: [
+          "Baik korelasi Pearson maupun regresi linier sederhana sama-sama digunakan untuk data kuantitatif (interval/rasio).",
+          "",
+          "Justru analisis regresi di SPSS menampilkan tabel ANOVA (F hitung) sekaligus tabel Coefficients (t hitung).",
+          "Analisis regresi linier klasik justru mensyaratkan asumsi normalitas nilai residual.",
+          "Korelasi Pearson bivariat maupun regresi linier sederhana sama-sama melibatkan dua variabel."
+        ]
+      },
+      {
+        id: 33,
+        topik: "Korelasi & Regresi — Prediksi Persamaan Regresi Linier",
+        pertanyaan: `<p>Diketahui persamaan regresi linier sederhana yang memodelkan hubungan antara total jam belajar mandiri dalam satu semester (X) dengan skor indeks prestasi fisika (Y) adalah <strong>Y = 200 + 40X</strong>. Jika seorang mahasiswa memiliki total jam belajar mandiri <strong>X = 20 jam</strong>, maka nilai prediksi skor Y mahasiswa tersebut adalah ....</p>`,
+        opsi: [
+          "600",
+          "800",
+          "1.000",
+          "1.200",
+          "4.200"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Substitusikan nilai X = 20 ke dalam persamaan regresi: Y = 200 + 40(20) = 200 + 800 = 1.000.",
+        alasanSalah: [
+          "600 diperoleh jika keliru mengurangi 800 − 200 alih-alih menjumlahkannya.",
+          "800 hanya menghitung suku 40 × 20 tanpa menambahkan konstanta intersep 200.",
+          "",
+          "1.200 diperoleh jika keliru menghitung konstanta atau mengalikan 40 × 25.",
+          "4.200 diperoleh jika menjumlahkan 200 + 40 terlebih dahulu menjadi 240 atau salah mengalikan 200 × 20 + 200."
+        ]
+      },
+      {
+        id: 34,
+        topik: "Korelasi & Regresi — Koefisien Determinasi (R Square)",
+        pertanyaan: `<p>Pada tabel <em>Model Summary</em> hasil analisis regresi linier pengaruh efikasi diri (<em>self-efficacy</em>) terhadap literasi fisika siswa, tercantum nilai <strong>R = 0,700</strong> dan <strong>R Square = 0,490</strong>. Interpretasi yang tepat untuk nilai <em>R Square</em> (koefisien determinasi) tersebut adalah ....</p>`,
+        opsi: [
+          "Korelasi antara efikasi diri dan literasi fisika sebesar 49%",
+          "Sebesar 49% variasi/perubahan pada literasi fisika siswa dapat dijelaskan oleh efikasi diri, sedangkan sisanya 51% dipengaruhi faktor lain di luar model",
+          "Efikasi diri meningkatkan nilai ujian fisika siswa sebesar 0,49 poin setiap pertemuan",
+          "Tingkat kesalahan prediksi model regresi adalah sebesar 49%",
+          "Sebanyak 49 siswa dari total sampel tuntas KKM fisika"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Koefisien determinasi (R² = 0,490 atau 49%) menunjukkan proporsi varians/keragaman variabel terikat (literasi fisika) yang mampu dijelaskan oleh variabel bebas (efikasi diri) dalam model regresi, sementara 51% sisanya dijelaskan oleh faktor lain di luar model.",
+        alasanSalah: [
+          "Koefisien korelasi (R) pada output tersebut adalah 0,700, sedangkan 0,490 adalah koefisien determinasi (R²).",
+          "",
+          "Kenaikan poin Y per satuan X ditunjukkan oleh koefisien regresi (slope b) pada tabel Coefficients, bukan R Square.",
+          "49% justru merupakan proporsi varians yang berhasil dijelaskan oleh model, bukan tingkat kesalahan prediksi.",
+          "R Square menyatakan persentase penjelasan varians variabel Y, bukan jumlah siswa yang tuntas KKM."
+        ]
+      },
+      {
+        id: 35,
+        topik: "Korelasi & Regresi — Sifat Koefisien Korelasi Pearson",
+        pertanyaan: `<p>Manakah pernyataan di bawah ini yang <strong>PALING BENAR</strong> mengenai konsep korelasi dalam statistika penelitian pendidikan?</p>`,
+        opsi: [
+          "Nilai koefisien korelasi r = -0,85 menunjukkan hubungan yang lebih lemah dibandingkan r = +0,40",
+          "Korelasi yang tinggi dan signifikan secara otomatis membuktikan adanya hubungan sebab-akibat (kausalitas) langsung",
+          "Nilai koefisien korelasi Pearson selalu berada pada rentang -1 ≤ r ≤ +1",
+          "Jika nilai r = 0, maka dua variabel pasti tidak memiliki hubungan dalam bentuk apa pun (termasuk non-linier)",
+          "Koefisien korelasi akan berubah nilainya jika satuan pengukuran variabel diubah dari cm ke meter"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Nilai koefisien korelasi Pearson selalu berada dalam interval tertutup [−1, +1]. Tanda +/− hanya menunjukkan arah hubungan, kekuatan dilihat dari |r|, korelasi tidak otomatis membuktikan kausalitas, dan r bebas dari satuan (scale-invariant).",
+        alasanSalah: [
+          "Kekuatan korelasi diukur dari nilai mutlak |r|; karena |−0,85| = 0,85 > |+0,40| = 0,40, maka r = −0,85 jauh lebih kuat.",
+          "Correlation does not imply causation: korelasi tinggi bisa disebabkan oleh variabel perancu ketiga (confounding variable).",
+          "",
+          "Nilai r Pearson = 0 hanya menunjukkan tidak adanya korelasi linier, namun kedua variabel masih mungkin berhubungan kuat secara non-linier (misal kurva kuadratik U).",
+          "Koefisien korelasi Pearson terstandardisasi (tak berdimensi) sehingga tidak berubah saat satuan diubah secara linier dari cm ke meter."
+        ]
+      },
+
+      // ==================== Analisis Data & Pendekatan Kualitatif (Soal 36–41) ====================
+      {
+        id: 36,
+        topik: "Penelitian Kualitatif — Siklus Interaktif Miles & Huberman",
+        pertanyaan: `<p>Menurut model interaktif analisis data kualitatif dari <strong>Miles dan Huberman</strong>, aktivitas analisis data dilakukan secara interaktif dan berlangsung terus-menerus hingga tuntas sampai datanya jenuh. Komponen-komponen utama dalam siklus analisis data Miles dan Huberman meliputi ....</p>`,
+        opsi: [
+          "Observasi, Hipotesis, Eksperimen, dan Generalisasi",
+          "Reduksi Data (Data Reduction), Penyajian Data (Data Display), dan Penarikan Kesimpulan/Verifikasi (Conclusion Drawing/Verification)",
+          "Pengkodean Terbuka, Pengkodean Berporos, dan Pengkodean Selektif",
+          "Uji Validitas, Uji Reliabilitas, Uji Normalitas, dan Uji Hipotesis",
+          "Perencanaan, Tindakan, Pengamatan, dan Refleksi"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Model interaktif Miles & Huberman terdiri dari tiga alur kegiatan utama yang saling berinteraksi bersama pengumpulan data: Reduksi Data (kondensasi/reduksi data), Penyajian Data (data display), dan Penarikan Kesimpulan/Verifikasi (conclusion drawing/verification).",
+        alasanSalah: [
+          "Observasi, hipotesis, eksperimen, dan generalisasi adalah tahapan metode ilmiah kuantitatif-eksperimental.",
+          "",
+          "Open coding, axial coding, dan selective coding adalah tahapan analisis khusus dalam pendekatan Grounded Theory (Strauss & Corbin).",
+          "Uji normalitas dan uji hipotesis merupakan prosedur analisis statistik kuantitatif.",
+          "Perencanaan, tindakan, pengamatan, dan refleksi adalah siklus Penelitian Tindakan Kelas (PTK / Kemmis & McTaggart)."
+        ]
+      },
+      {
+        id: 37,
+        topik: "Penelitian Kualitatif — Proses Coding",
+        pertanyaan: `<p>Setelah melakukan wawancara mendalam dengan guru fisika mengenai kendala penerapan praktikum berbasis STEM, peneliti membaca transkrip wawancara baris demi baris lalu memberikan label singkat seperti <em>'keterbatasan alat lab'</em>, <em>'alokasi waktu kurang'</em>, dan <em>'kurang pelatihan guru'</em> pada potongan kutipan yang relevan. Kegiatan pemberian label ringkas pada segmen data wawancara tersebut dinamakan ....</p>`,
+        opsi: [
+          "Triangulasi sumber",
+          "Coding (pengkodean)",
+          "Member checking",
+          "Display matriks",
+          "Saturasi data"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Coding (pengkodean) adalah proses analitis memberikan label atau kata kunci singkat pada segmen-segmen data mentah (seperti kutipan transkrip wawancara) untuk mengidentifikasi makna inti sebelum dikelompokkan menjadi kategori dan tema.",
+        alasanSalah: [
+          "Triangulasi sumber adalah pengecekan keabsahan data dengan membandingkan informasi dari beberapa sumber informan berbeda.",
+          "",
+          "Member checking adalah mengonfirmasikan hasil transkrip atau interpretasi peneliti kepada informan untuk menjamin kredibilitas.",
+          "Display matriks adalah penyajian data tereduksi ke dalam tabel/matriks lintas kategori, bukan pemberian label baris demi baris.",
+          "Saturasi data (kejenuhan data) adalah kondisi ketika pengumpulan data baru tidak lagi memunculkan informasi/kategori baru."
+        ]
+      },
+      {
+        id: 38,
+        topik: "Penelitian Kualitatif — Tahap Penyajian Data (Data Display)",
+        pertanyaan: `<p>Seorang peneliti kualitatif telah merangkum hasil wawancara dari 6 informan (guru dan siswa) ke dalam sebuah tabel matriks perbandingan berdasarkan kategori miskonsepsi fisika yang muncul agar pola persamaan dan perbedaannya mudah dibaca. Dalam tahapan analisis Miles dan Huberman, penyusunan matriks tersebut termasuk ke dalam tahap ....</p>`,
+        opsi: [
+          "Pengumpulan Data (Data Collection)",
+          "Reduksi Data (Data Reduction)",
+          "Penyajian Data (Data Display)",
+          "Penarikan Kesimpulan (Conclusion Drawing)",
+          "Audit Trail"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Dalam kerangka Miles dan Huberman, pengorganisasian data yang telah direduksi ke dalam bentuk teks naratif terstruktur, bagan, jaringan, maupun tabel matriks perbandingan merupakan wujud dari tahap Penyajian Data (Data Display) untuk memudahkan penarikan kesimpulan.",
+        alasanSalah: [
+          "Pengumpulan data adalah proses menjaring data mentah di lapangan (wawancara, observasi, dokumentasi).",
+          "Reduksi data adalah kegiatan memilah, memfokuskan, dan mengode transkrip mentah sebelum disusun ke matriks penyajian.",
+          "",
+          "Penarikan kesimpulan dilakukan setelah peneliti membaca pola hubungan yang tampak jelas dari matriks penyajian data.",
+          "Audit trail adalah penelusuran jejak rekam prosedur dan bukti penelitian untuk menguji dependabilitas/konfirmabilitas."
+        ]
+      },
+      {
+        id: 39,
+        topik: "Penelitian Kualitatif — Pendekatan Fenomenologi",
+        pertanyaan: `<p>Seorang peneliti ingin menggali secara mendalam esensi pengalaman subjektif dan pemaknaan batiniah para mahasiswa pendidikan fisika tunanetra saat mengikuti perkuliahan praktikum optika. Jenis pendekatan penelitian kualitatif yang paling sesuai untuk tujuan tersebut adalah ....</p>`,
+        opsi: [
+          "Studi Kasus (Case Study)",
+          "Fenomenologi (Phenomenology)",
+          "Etnografi (Ethnography)",
+          "Grounded Theory",
+          "Penelitian Naratif"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Fenomenologi berfokus menggali dan mendeskripsikan secara mendalam esensi pengalaman hidup subjektif (lived experiences) serta pemaknaan kesadaran sekelompok individu yang mengalami suatu fenomena khusus.",
+        alasanSalah: [
+          "Studi kasus berfokus pada analisis komprehensif suatu sistem/unit kasus yang terikat batas waktu dan tempat (bounded system).",
+          "",
+          "Etnografi berfokus pada pola kebudayaan, nilai, adat, dan perilaku sosial suatu kelompok budaya dalam kurun waktu lama.",
+          "Grounded theory bertujuan merumuskan suatu teori substantif baru mengenai proses/interaksi sosial yang berakar dari data lapangan.",
+          "Penelitian naratif berfokus merangkai kronologi cerita perjalanan hidup satu atau sedikit individu secara biografis."
+        ]
+      },
+      {
+        id: 40,
+        topik: "Penelitian Kualitatif — Pendekatan Studi Kasus",
+        pertanyaan: `<p>Peneliti melakukan investigasi mendalam dan komprehensif terhadap sebuah sekolah menengah di daerah terpencil yang secara unik berhasil menjuarai Olimpiade Fisika Nasional tiga tahun berturut-turut meski tanpa fasilitas laboratorium memadai. Jenis penelitian kualitatif yang membatasi kajian pada suatu sistem terikat (<em>bounded system</em>) secara mendalam ini adalah ....</p>`,
+        opsi: [
+          "Grounded Theory",
+          "Fenomenologi",
+          "Studi Kasus (Case Study)",
+          "Etnografi",
+          "Analisis Konten"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Studi Kasus (Case Study) meneliti secara mendalam, intensif, dan holistik suatu kasus spesifik atau sistem yang terikat oleh waktu dan tempat (bounded system)—seperti satu sekolah unik—dengan memanfaatkan berbagai sumber bukti.",
+        alasanSalah: [
+          "Grounded theory difokuskan untuk membangun teori baru dari proses sosial, bukan memotret keunikan sebuah institusi/sistem terikat.",
+          "Fenomenologi mengkaji esensi kesadaran batiniah pengalaman hidup individu, bukan sistem organisasi sekolah secara multi-sumber.",
+          "",
+          "Etnografi meneliti sistem budaya dan adat masyarakat dalam waktu panjang, bukan keunikan prestasi program satu sekolah.",
+          "Analisis konten berfokus pada penelaahan sistematis isi dokumen atau teks komunikasi."
+        ]
+      },
+      {
+        id: 41,
+        topik: "Penelitian Kualitatif — Pendekatan Etnografi",
+        pertanyaan: `<p>Apabila seorang peneliti pendidikan fisika tinggal bersama komunitas adat dalam waktu lama untuk mempelajari bagaimana nilai-nilai budaya lokal, bahasa, dan praktik keseharian masyarakat tersebut membentuk pemahaman etnofisika mereka, maka pendekatan kualitatif yang digunakan adalah ....</p>`,
+        opsi: [
+          "Etnografi (Ethnography)",
+          "Fenomenologi",
+          "Grounded Theory",
+          "Biografi Naratif",
+          "Eksperimen Kuasi"
+        ],
+        kunci: 0, // A
+        pembahasanBenar: "Etnografi bertujuan mendeskripsikan dan menafsirkan pola-pola budaya, nilai lokal, bahasa, kepercayaan, dan praktik keseharian yang dianut bersama oleh suatu komunitas masyarakat melalui keterlibatan langsung di latar alamiahnya dalam waktu lama.",
+        alasanSalah: [
+          "",
+          "Fenomenologi menggali esensi pengalaman psikologis/subjektif atas suatu peristiwa, bukan pola budaya komunitas adat.",
+          "Grounded theory diarahkan untuk menghasilkan konstruksi teori baru tentang tahapan suatu proses sosial.",
+          "Biografi naratif menceritakan riwayat hidup personal tokoh/individu, bukan sistem budaya kolektif komunitas adat.",
+          "Eksperimen kuasi merupakan desain penelitian kuantitatif untuk menguji perlakuan, bukan penelitian kualitatif budaya."
+        ]
+      },
+
+      // ==================== Pelaporan Hasil, Pembahasan, Kesimpulan & Etika (Soal 42–50) ====================
+      {
+        id: 42,
+        topik: "Pelaporan Ilmiah — Fungsi Bagian Hasil (Results)",
+        pertanyaan: `<p>Dalam penulisan artikel ilmiah atau laporan penelitian pendidikan fisika, fungsi utama dari bagian <strong>Hasil (<em>Results</em>)</strong> adalah ....</p>`,
+        opsi: [
+          "Menafsirkan makna temuan secara spekulatif dan membandingkannya dengan teori ahli",
+          "Menyajikan temuan data penelitian yang telah diolah secara objektif, sistematis, dan jelas tanpa menyertakan opini subjektif penulis",
+          "Menjelaskan latar belakang masalah dan tinjauan pustaka secara rinci",
+          "Memberikan rekomendasi kebijakan kepada kepala sekolah dan dinas pendidikan",
+          "Menguraikan kelemahan instrumen penelitian yang digunakan"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Bagian Hasil (Results) berfungsi melaporkan temuan data empiris yang telah dianalisis (baik statistik maupun temuan kualitatif) secara lugas, objektif, sistematis, dan jelas sesuai pertanyaan penelitian tanpa dicampuri opini subjektif penulis.",
+        alasanSalah: [
+          "Penafsiran teoretis dan pembandingan dengan literatur ahli merupakan fungsi bagian Pembahasan (Discussion), bukan Hasil.",
+          "",
+          "Latar belakang masalah berada di Pendahuluan (Bab I) dan tinjauan pustaka berada di Kajian Teori (Bab II).",
+          "Rekomendasi kebijakan merupakan bagian dari Saran/Implikasi di akhir laporan.",
+          "Uraian keterbatasan penelitian dan instrumen dibahas secara reflektif di bagian Pembahasan atau Keterbatasan Penelitian."
+        ]
+      },
+      {
+        id: 43,
+        topik: "Pelaporan Ilmiah — Fungsi Bagian Pembahasan (Discussion)",
+        pertanyaan: `<p>Setelah data disajikan pada bagian Hasil, penulis menyusun bagian <strong>Pembahasan (<em>Discussion</em>)</strong>. Fungsi paling esensial dari bagian Pembahasan dalam artikel penelitian pendidikan fisika adalah ....</p>`,
+        opsi: [
+          "Mengulang kembali seluruh angka mentah yang sudah tercantum di dalam tabel hasil",
+          "Menjelaskan mengapa dan bagaimana hasil tersebut terjadi, menafsirkan maknanya secara teoretis, serta membandingkannya dengan temuan penelitian terdahulu",
+          "Menuliskan daftar pustaka yang digunakan selama penyusunan proposal",
+          "Mendeskripsikan prosedur pengambilan sampel secara kronologis",
+          "Menyajikan identitas lengkap seluruh siswa yang menjadi responden"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Bagian Discussion berfungsi menjawab makna ilmiah di balik temuan, menjelaskan mekanisme teoretis/pedagogis mengapa dan bagaimana hasil tersebut terjadi, serta membandingkan/mengontraskannya dengan temuan penelitian terdahulu.",
+        alasanSalah: [
+          "Sekadar mengulang angka mentah dari tabel Hasil tanpa interpretasi analitis bukan merupakan pembahasan yang baik.",
+          "",
+          "Daftar referensi ditempatkan khusus pada bagian Daftar Pustaka di akhir naskah.",
+          "Prosedur pengambilan sampel diuraikan pada bagian Metode Penelitian, bukan Pembahasan.",
+          "Menampilkan identitas pribadi responden justru melanggar etika kerahasiaan subjek penelitian (confidentiality)."
+        ]
+      },
+      {
+        id: 44,
+        topik: "Pelaporan Ilmiah — Penyajian Output SPSS/JASP Standar APA",
+        pertanyaan: `<p>Dalam pelaporan hasil uji statistik di naskah skripsi atau jurnal ilmiah sesuai standar <strong>APA (<em>American Psychological Association</em>)</strong>, cara menyajikan output dari aplikasi SPSS/JASP yang paling tepat adalah ....</p>`,
+        opsi: [
+          "Menempelkan seluruh gambar tangkapan layar (screenshot) mentah tabel SPSS secara langsung ke dalam bab hasil",
+          "Menyusun ulang informasi statistik kunci (seperti nilai M, SD, t atau F, df, dan nilai p eksak) ke dalam narasi atau tabel ringkas yang rapi tanpa garis vertikal",
+          "Hanya menuliskan kalimat 'hipotesis diterima' tanpa mencantumkan angka statistik maupun nilai p",
+          "Menyalin seluruh kode sintaks program statistik di bagian utama pembahasan",
+          "Membulatkan semua nilai signifikansi menjadi 0 atau 1 saja"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Sesuai standar akademik APA, output mentah aplikasi statistik (screenshot SPSS) tidak ditempel langsung di bab hasil; peneliti harus menyarikan parameter kunci (M, SD, statistik uji t/F, df, dan nilai p eksak) ke dalam narasi teks atau tabel format APA tanpa garis vertikal.",
+        alasanSalah: [
+          "Menempel screenshot mentah tabel SPSS di tubuh utama artikel/skripsi tidak memenuhi standar tata tulis ilmiah APA.",
+          "",
+          "Menyatakan keputusan hipotesis tanpa bukti parameter statistik dan nilai p membuat klaim tidak dapat diverifikasi pembaca.",
+          "Kode sintaks analisis jika diperlukan cukup diletakkan di lampiran atau repositori suplemen, bukan di tubuh utama pembahasan.",
+          "Nilai p tidak boleh dibulatkan menjadi 0 atau 1 bulat (ditulis eksak dua/tiga desimal, atau p < 0,001 bila sangat kecil)."
+        ]
+      },
+      {
+        id: 45,
+        topik: "Pelaporan Ilmiah — Etika Membahas Hasil Berbeda",
+        pertanyaan: `<p>Hasil penelitian Anda menunjukkan bahwa penggunaan simulasi virtual justru tidak meningkatkan pemahaman konsep rangkaian listrik dibanding praktikum riil, yang bertentangan dengan mayoritas penelitian terdahulu. Sikap dan langkah ilmiah yang paling tepat dilakukan pada bagian Pembahasan adalah ....</p>`,
+        opsi: [
+          "Memanipulasi data sampel agar hasilnya menjadi signifikan dan selaras dengan teori",
+          "Menghapus referensi penelitian terdahulu yang bertentangan dari daftar pustaka",
+          "Melaporkan hasil secara jujur sambil menganalisis faktor kontekstual penyebab perbedaan (seperti keterbatasan perangkat, durasi perlakuan, atau karakteristik siswa)",
+          "Menyatakan bahwa seluruh penelitian terdahulu pasti keliru dalam mengambil data",
+          "Menghentikan penulisan laporan karena dianggap gagal membuktikan hipotesis"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Integritas ilmiah menuntut pelaporan hasil apa adanya secara jujur. Perbedaan dengan studi terdahulu justru menjadi kontribusi diskusi ilmiah yang kaya dengan menganalisis faktor kontekstual, moderator, durasi perlakuan, atau karakteristik sampel yang memengaruhinya.",
+        alasanSalah: [
+          "Memanipulasi data (falsifikasi) merupakan pelanggaran berat etika akademik dan kejujuran ilmiah.",
+          "Menyembunyikan literatur yang bertentangan (cherry-picking) merusak objektivitas kajian ilmiah.",
+          "",
+          "Menyalahkan seluruh penelitian terdahulu tanpa dasar metodologis yang objektif merupakan sikap tidak ilmiah.",
+          "Hipotesis penelitian bukan pernyataan yang wajib dipaksakan terbukti; hasil penolakan hipotesis tetap sah dan layak dilaporkan."
+        ]
+      },
+      {
+        id: 46,
+        topik: "Pelaporan Ilmiah — Kalimat Pelaporan Statistika Ilmiah",
+        pertanyaan: `<p>Manakah contoh kalimat penulisan bagian Hasil (<em>Results</em>) yang paling tepat dan memenuhi kaidah pelaporan statistika ilmiah?</p>`,
+        opsi: [
+          "'Dari output SPSS terlihat Sig. 0,003 jadi model PBL sangat bagus sekali untuk fisika.'",
+          "'Terdapat perbedaan signifikan skor pemahaman konsep fisika antara kelas PBL (M = 82,40; SD = 5,12) dan kelas kontrol (M = 74,15; SD = 6,08), t(58) = 5,68; p < 0,001.'",
+          "'Hasilnya terbukti meningkat karena siswa terlihat sangat antusias saat berdiskusi kelompok.'",
+          "'Lihat Tabel 4.1 untuk mengetahui semua hasil hitungannya.'",
+          "'Nilai t hitung sebesar 5,68 membuktikan bahwa kurikulum merdeka berhasil diterapkan.'"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Kalimat tersebut memenuhi standar pelaporan statistika ilmiah (APA) karena menyajikan statistik deskriptif lengkap tiap kelompok (Mean dan SD), statistik uji beserta derajat kebebasannya t(58) = 5,68, serta nilai probabilitas p < 0,001 secara objektif dan lugas.",
+        alasanSalah: [
+          "Menggunakan bahasa penilaian subjektif ('sangat bagus sekali') dan tidak mencantumkan M, SD, nilai t, maupun df.",
+          "",
+          "Menggunakan kesan pengamatan subjektif untuk mengklaim peningkatan skor kuantitatif tanpa bukti angka uji statistik.",
+          "Narasi bagian Hasil wajib menyoroti temuan utama dari tabel, bukan sekadar menyuruh pembaca melihat tabel sendiri.",
+          "Melompat pada klaim kebijakan makro ('kurikulum merdeka berhasil') yang berada di luar variabel yang diuji oleh statistik t."
+        ]
+      },
+      {
+        id: 47,
+        topik: "Kesimpulan & Saran — Prinsip Menyusun Kesimpulan",
+        pertanyaan: `<p>Prinsip utama dalam menyusun bagian <strong>Kesimpulan</strong> pada Bab V skripsi pendidikan fisika adalah ....</p>`,
+        opsi: [
+          "Memasukkan kutipan teori baru dari para ahli yang belum dibahas di Bab II",
+          "Menjawab secara langsung, padat, dan tegas setiap poin rumusan masalah penelitian berdasarkan bukti temuan yang diperoleh",
+          "Menyalin ulang seluruh paragraf pada bagian pembahasan secara utuh",
+          "Mencantumkan seluruh rumus statistik yang digunakan dalam analisis data",
+          "Membahas kendala teknis perizinan penelitian di sekolah"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Kesimpulan harus berkorelasi lurus (selaras) dan menjawab secara langsung, padat, serta tegas setiap poin pertanyaan penelitian atau rumusan masalah yang diajukan pada Bab I berdasarkan bukti temuan empiris yang diperoleh.",
+        alasanSalah: [
+          "Kesimpulan tidak boleh memunculkan kutipan teori baru yang belum pernah dibahas pada bab-bab sebelumnya.",
+          "",
+          "Menyalin ulang seluruh paragraf pembahasan membuat kesimpulan bertele-tele dan kehilangan ketegasan intisarinya.",
+          "Rumus statistik ditempatkan pada Bab III (Metode Penelitian), bukan di bagian Kesimpulan.",
+          "Kendala teknis administratif bukan merupakan jawaban atas rumusan masalah ilmiah penelitian."
+        ]
+      },
+      {
+        id: 48,
+        topik: "Kesimpulan & Saran — Implikasi Praktis Penelitian",
+        pertanyaan: `<p>Pada Bab V laporan penelitian, selain kesimpulan, peneliti juga menuliskan implikasi penelitian. Contoh pernyataan yang menunjukkan <strong>implikasi praktis</strong> dari penelitian pengembangan bahan ajar fisika berbasis kearifan lokal adalah ....</p>`,
+        opsi: [
+          "'Penelitian ini memperkaya khazanah teori konstruktivisme Vygotsky dalam pembelajaran sains.'",
+          "'Hasil penelitian ini membuktikan validitas rumus indeks bias cahaya pada medium zat cair.'",
+          "'Guru fisika SMA dapat mengintegrasikan modul berbasis fenomena lokal ini sebagai alternatif sumber belajar kontekstual untuk meningkatkan literasi sains siswa.'",
+          "'Penelitian selanjutnya disarankan menggunakan sampel yang lebih luas pada jenjang SMP.'",
+          "'Uji reliabilitas instrumen menghasilkan koefisien Cronbach's Alpha sebesar 0,84.'"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Implikasi praktis menjelaskan manfaat terapan dan tindak lanjut nyata dari hasil penelitian bagi praktisi di lapangan (seperti guru fisika, siswa, atau sekolah) dalam meningkatkan kualitas pembelajaran sehari-hari.",
+        alasanSalah: [
+          "Pernyataan ini merupakan implikasi teoretis (pengayaan khazanah teori), bukan implikasi praktis pembelajaran.",
+          "Pernyataan ini berkaitan dengan verifikasi konsep fisika murni, bukan implikasi praktis penggunaan bahan ajar di kelas.",
+          "",
+          "Pernyataan ini merupakan saran metodologis untuk peneliti selanjutnya, bukan implikasi praktis bagi guru/sekolah.",
+          "Pernyataan ini merupakan laporan hasil uji reliabilitas instrumen penelitian."
+        ]
+      },
+      {
+        id: 49,
+        topik: "Kesimpulan & Saran — Dasar Penyusunan Saran Penelitian Lanjutan",
+        pertanyaan: `<p>Penyusunan saran untuk penelitian lanjutan pada bagian akhir skripsi pendidikan fisika sebaiknya didasarkan pada ....</p>`,
+        opsi: [
+          "Keinginan pribadi peneliti tanpa mempertimbangkan hasil yang telah dicapai",
+          "Keterbatasan (limitations) dan ruang lingkup yang belum terjangkau dalam penelitian saat ini agar dapat disempurnakan oleh peneliti berikutnya",
+          "Kritik terhadap kinerja guru pamong dan kepala sekolah tempat penelitian",
+          "Jumlah anggaran dana yang dihabiskan selama proses pembuatan alat peraga",
+          "Daftar mata kuliah yang belum ditempuh oleh mahasiswa peneliti"
+        ],
+        kunci: 1, // B
+        pembahasanBenar: "Saran untuk penelitian lanjutan yang bermutu lahir secara logis dari keterbatasan studi (research limitations) dan ruang lingkup yang belum terjangkau pada penelitian saat ini (misalnya variabel moderator, cakupan materi fisika, durasi waktu, atau ukuran sampel) agar dapat disempurnakan oleh peneliti berikutnya.",
+        alasanSalah: [
+          "Saran ilmiah harus berpijak pada temuan dan evaluasi penelitian yang telah dilakukan, bukan keinginan subjektif tanpa dasar.",
+          "",
+          "Mengkritik personal guru pamong atau kepala sekolah tidak etis dan tidak relevan dengan pengembangan metodologi riset.",
+          "Rincian biaya pembuatan alat peraga bukan dasar perumusan saran akademik penelitian lanjutan.",
+          "Mata kuliah yang belum ditempuh peneliti merupakan urusan akademik personal, bukan ruang lingkup ilmiah penelitian."
+        ]
+      },
+      {
+        id: 50,
+        topik: "Kesimpulan & Saran — Sikap Ilmiah terhadap Hasil Non-Signifikan",
+        pertanyaan: `<p>Apabila hasil pengujian hipotesis dalam penelitian eksperimen pendidikan fisika menunjukkan nilai <strong>p = 0,412 (&gt; 0,05)</strong>, yang berarti perlakuan model pembelajaran tidak memberikan pengaruh yang signifikan terhadap hasil belajar siswa, tindakan yang harus dilakukan peneliti adalah ....</p>`,
+        opsi: [
+          "Mengganti jenis uji statistik secara paksa hingga ditemukan nilai p < 0,05 (p-hacking)",
+          "Mengeliminasi skor siswa yang rendah di kelas eksperimen agar rata-ratanya naik",
+          "Menerima H0 secara objektif, melaporkan hasil non-signifikan tersebut apa adanya, serta mengkaji secara kritis faktor penyebabnya di bagian pembahasan",
+          "Mengubah rumusan masalah dari penelitian eksperimen menjadi studi literatur",
+          "Menganggap penelitian batal dan tidak layak dipublikasikan di jurnal mana pun"
+        ],
+        kunci: 2, // C
+        pembahasanBenar: "Dalam metodologi penelitian ilmiah, hasil tidak signifikan (menerima/gagal menolak H₀ karena p = 0,412 > 0,05) tetap merupakan temuan ilmiah yang sah dan bernilai. Peneliti wajib melaporkannya secara objektif tanpa manipulasi (p-hacking) serta mengkaji secara kritis penyebab metodologis maupun teoretisnya di bagian pembahasan.",
+        alasanSalah: [
+          "Memilih-milih uji statistik demi mengejar p < 0,05 (p-hacking) adalah pelanggaran integritas ilmiah.",
+          "Menghapus data siswa bernilai rendah secara sepihak untuk mendongkrak mean merupakan pemalsuan/manipulasi data.",
+          "",
+          "Mengubah jenis dan rumusan masalah setelah data terkumpul menyalahi kejujuran rancangan penelitian.",
+          "Temuan non-signifikan tetap layak dilaporkan dan dipublikasikan untuk mencegah bias publikasi (publication bias)."
+        ]
+      }
+    ]
   }
 };
