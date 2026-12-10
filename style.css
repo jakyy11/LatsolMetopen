@@ -2316,12 +2316,30 @@ html:not([data-mobile-mode="overview"]) .center-actions.is-materi-actions {
 
 
 /* ==========================================================================
-   7. Penampil Dokumen PDF Asli (Paket MateriV1)
+   7. Penampil Dokumen PDF Asli (Paket MateriV1 & MateriV2 — Anti-Kedip & Ter-cache)
    ========================================================================== */
+html.is-pdf-mode .question-card,
+html.is-pdf-mode .sidebar-card {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: none !important;
+}
+
+html.is-pdf-mode[data-theme="cosmos-dark"] .question-card,
+html.is-pdf-mode[data-theme="cosmos-dark"] .sidebar-card {
+  background: rgba(14, 23, 51, 0.94);
+}
+
+html.is-pdf-mode[data-theme="cosmos-light"] .question-card,
+html.is-pdf-mode[data-theme="cosmos-light"] .sidebar-card {
+  background: rgba(255, 255, 255, 0.95);
+}
+
 .pdf-viewer-wrap {
   display: flex;
   flex-direction: column;
   gap: 14px;
+  min-height: 70vh;
 }
 
 .pdf-toolbar {
@@ -2393,6 +2411,7 @@ html:not([data-mobile-mode="overview"]) .center-actions.is-materi-actions {
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
   background: #FFFFFF;
+  color-scheme: light;
 }
 
 .pdf-mobile-container {
@@ -2418,25 +2437,37 @@ html:not([data-mobile-mode="overview"]) .center-actions.is-materi-actions {
   gap: 14px;
 }
 
+.pdf-doc-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: pdfSlotFadeIn 0.16s ease;
+}
+
+@keyframes pdfSlotFadeIn {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
 .pdf-page-card {
   position: relative;
-  border-radius: 12px;
+  border-radius: 14px;
   overflow: hidden;
   border: 1px solid var(--border-subtle);
   background: #FFFFFF;
-  box-shadow: 0 6px 18px -6px rgba(2, 8, 24, 0.35);
+  box-shadow: 0 8px 22px -8px rgba(2, 8, 24, 0.3);
 }
 
 .pdf-page-badge {
   position: absolute;
-  top: 8px;
-  right: 10px;
-  padding: 3px 9px;
+  top: 10px;
+  right: 12px;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(15, 23, 42, 0.72);
+  background: rgba(15, 23, 42, 0.74);
   color: #F8FAFC;
   font-family: 'Outfit', sans-serif;
-  font-size: 0.73rem;
+  font-size: 0.74rem;
   font-weight: 700;
   pointer-events: none;
 }

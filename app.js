@@ -675,30 +675,42 @@
      ========================================================================== */
 
   function renderPackageSelector() {
-    dom.packageSelector.innerHTML = "";
     const keys = Object.keys(daftarPaket);
+    const existingButtons = dom.packageSelector.querySelectorAll(".package-btn");
 
-    keys.forEach((paketKey) => {
-      const paketObj = daftarPaket[paketKey];
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.role = "tab";
-      btn.className = "package-btn" + (paketKey === activePaketId ? " is-active" : "");
-      btn.setAttribute("aria-selected", paketKey === activePaketId ? "true" : "false");
-      btn.textContent = paketObj.nama || paketKey;
-
-      btn.addEventListener("click", () => {
-        if (paketKey === activePaketId) return;
-        activePaketId = paketKey;
-        activePdfPage = 1;
-        pdfRenderedNumPages = 0;
-        state = loadPackageState(activePaketId);
-        saveState();
-        renderAll();
+    if (existingButtons.length === keys.length) {
+      // Update tombol yang sudah ada di tempat agar tidak ada kedipan DOM saat ganti paket
+      keys.forEach((paketKey, idx) => {
+        const btn = existingButtons[idx];
+        const isActive = paketKey === activePaketId;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
       });
+    } else {
+      dom.packageSelector.innerHTML = "";
+      keys.forEach((paketKey) => {
+        const paketObj = daftarPaket[paketKey];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.role = "tab";
+        btn.className = "package-btn" + (paketKey === activePaketId ? " is-active" : "");
+        btn.setAttribute("aria-selected", paketKey === activePaketId ? "true" : "false");
+        btn.textContent = paketObj.nama || paketKey;
 
-      dom.packageSelector.appendChild(btn);
-    });
+        btn.addEventListener("click", () => {
+          if (paketKey === activePaketId) return;
+          pauseSkyUntil = performance.now() + 220;
+          activePaketId = paketKey;
+          activePdfPage = 1;
+          pdfRenderedNumPages = 0;
+          state = loadPackageState(activePaketId);
+          saveState();
+          renderAll();
+        });
+
+        dom.packageSelector.appendChild(btn);
+      });
+    }
 
     const activePaket = getActivePackage();
     dom.packageDescription.textContent = activePaket.deskripsi || `${activePaket.soal.length} soal latihan pilihan ganda.`;
@@ -858,12 +870,13 @@
   }
 
   /* ==========================================================================
-     Penampil PDF Inline (Desktop Native Iframe + Mobile PDF.js Canvas Renderer)
+     Penampil PDF Inline Ter-Cache (PDF.js Canvas Tanpa Kedip Hitam + Fallback Offline)
      ========================================================================== */
   let activePdfPage = 1;
-  let loadedPdfFile = "";
+  let activePdfFile = "";
   let pdfRenderedNumPages = 0;
   let pdfJsScriptPromise = null;
+  const pdfSlotsCache = {}; // { [filePdf]: { slotEl, numPages, status } }
 
   function ensurePdfJsLoaded() {
     if (window.pdfjsLib) {
@@ -892,37 +905,86 @@
     return pdfJsScriptPromise;
   }
 
-  function renderMobilePdfCanvases(filePdf) {
+  function showOnlyPdfSlot(targetFile) {
+    Object.keys(pdfSlotsCache).forEach((key) => {
+      const entry = pdfSlotsCache[key];
+      if (entry && entry.slotEl) {
+        entry.slotEl.hidden = key !== targetFile;
+      }
+    });
+  }
+
+  function updatePdfPageCountLabels(numPages) {
+    pdfRenderedNumPages = numPages;
+    if (dom.pdfPageStatus) {
+      dom.pdfPageStatus.textContent = `Dokumen PDF Asli · ${numPages} Halaman`;
+    }
+    if (dom.questionCounter) {
+      dom.questionCounter.textContent = `${numPages} Halaman PDF`;
+    }
+    if (dom.mobileProgressText) {
+      dom.mobileProgressText.textContent = `Modul PDF · ${numPages} Hal`;
+    }
+  }
+
+  function renderCachedPdfCanvases(filePdf, fallbackPages) {
     if (!dom.pdfMobileContainer || !dom.pdfPagesCanvasList || !dom.pdfLoadingBanner) return;
-    if (loadedPdfFile === filePdf && dom.pdfPagesCanvasList.children.length > 0) {
+
+    activePdfFile = filePdf;
+    dom.pdfNativeFrame.hidden = true;
+    dom.pdfMobileContainer.hidden = false;
+
+    const existing = pdfSlotsCache[filePdf];
+    if (existing && (existing.status === "ready" || existing.status === "loading")) {
+      showOnlyPdfSlot(filePdf);
+      dom.pdfLoadingBanner.hidden = existing.status === "ready";
+      if (existing.numPages) {
+        updatePdfPageCountLabels(existing.numPages);
+      }
       return;
     }
 
-    loadedPdfFile = filePdf;
-    dom.pdfPagesCanvasList.innerHTML = "";
+    // Jika dibuka offline lewat file:// tanpa web server, langsung gunakan iframe fallback
+    if (window.location.protocol === "file:") {
+      dom.pdfMobileContainer.hidden = true;
+      dom.pdfNativeFrame.hidden = false;
+      dom.pdfNativeFrame.src = `${filePdf}#page=${activePdfPage}&view=FitH`;
+      return;
+    }
+
+    const slotEl = document.createElement("div");
+    slotEl.className = "pdf-doc-slot";
+    slotEl.setAttribute("data-pdf-file", filePdf);
+    dom.pdfPagesCanvasList.appendChild(slotEl);
+
+    pdfSlotsCache[filePdf] = {
+      slotEl: slotEl,
+      numPages: fallbackPages || 0,
+      status: "loading"
+    };
+    showOnlyPdfSlot(filePdf);
+
     dom.pdfLoadingBanner.hidden = false;
-    dom.pdfLoadingBanner.textContent = "Memuat halaman modul PDF, mohon tunggu sebentar...";
+    dom.pdfLoadingBanner.textContent = `Memuat ${fallbackPages || ""} halaman modul PDF...`.trim();
 
     ensurePdfJsLoaded()
       .then((pdfjsLib) => pdfjsLib.getDocument(filePdf).promise)
       .then(async (pdfDoc) => {
-        if (loadedPdfFile !== filePdf) return;
-        pdfRenderedNumPages = pdfDoc.numPages;
-        if (dom.pdfPageStatus) {
-          dom.pdfPageStatus.textContent = `Dokumen PDF Asli · ${pdfDoc.numPages} Halaman`;
-        }
-        if (dom.questionCounter) {
-          dom.questionCounter.textContent = `${pdfDoc.numPages} Halaman PDF`;
-        }
-        if (dom.mobileProgressText) {
-          dom.mobileProgressText.textContent = `Modul PDF · ${pdfDoc.numPages} Hal`;
+        const entry = pdfSlotsCache[filePdf];
+        entry.numPages = pdfDoc.numPages;
+
+        if (activePdfFile === filePdf) {
+          updatePdfPageCountLabels(pdfDoc.numPages);
         }
 
-        const containerWidth = Math.max(300, dom.pdfMobileContainer.clientWidth || 340);
-        const pixelRatio = Math.min(2, window.devicePixelRatio || 1.5);
+        const containerWidth = Math.max(
+          300,
+          dom.pdfPagesCanvasList.clientWidth || dom.pdfMobileContainer.clientWidth || 720
+        );
+        const rawDpr = window.devicePixelRatio || 1.25;
+        const pixelRatio = window.innerWidth >= 768 ? Math.min(1.6, rawDpr) : Math.min(1.85, rawDpr);
 
         for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
-          if (loadedPdfFile !== filePdf) return;
           const page = await pdfDoc.getPage(pageNum);
           const unscaledViewport = page.getViewport({ scale: 1 });
           const renderScale = (containerWidth / unscaledViewport.width) * pixelRatio;
@@ -943,21 +1005,35 @@
 
           card.appendChild(badge);
           card.appendChild(canvas);
-          dom.pdfPagesCanvasList.appendChild(card);
+          slotEl.appendChild(card);
 
           const ctx = canvas.getContext("2d");
           await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+
+          // Sembunyikan banner loading begitu halaman pertama sudah tampil agar langsung bisa dibaca
+          if (pageNum === 1 && activePdfFile === filePdf) {
+            dom.pdfLoadingBanner.hidden = true;
+          }
         }
 
-        dom.pdfLoadingBanner.hidden = true;
+        entry.status = "ready";
+        if (activePdfFile === filePdf) {
+          dom.pdfLoadingBanner.hidden = true;
+        }
       })
       .catch(() => {
-        // Fallback jika offline/file:// lokal yang memblokir fetch PDF.js
-        dom.pdfLoadingBanner.innerHTML =
-          `Browser HP memerlukan tab baru untuk pratinjau file lokal. Silakan ketuk tombol <strong>&nearr; Buka Tab Penuh</strong> atau <strong>&darr; Unduh PDF</strong> di atas.`;
-        if (dom.pdfNativeFrame) {
+        delete pdfSlotsCache[filePdf];
+        if (slotEl.parentNode) slotEl.remove();
+        if (activePdfFile !== filePdf) return;
+
+        if (!isRealHandheld && dom.pdfNativeFrame) {
+          dom.pdfMobileContainer.hidden = true;
           dom.pdfNativeFrame.hidden = false;
-          dom.pdfNativeFrame.src = filePdf;
+          dom.pdfNativeFrame.src = `${filePdf}#page=${activePdfPage}&view=FitH`;
+        } else {
+          dom.pdfLoadingBanner.hidden = false;
+          dom.pdfLoadingBanner.innerHTML =
+            `Pratinjau otomatis tidak tersedia pada mode offline. Ketuk <strong>&nearr; Buka Tab Penuh</strong> atau <strong>&darr; Unduh PDF</strong> di atas.`;
         }
       });
   }
@@ -968,19 +1044,19 @@
     activePdfPage = pageNum;
     renderQuestionGrid();
 
-    if (isRealHandheld) {
-      const targetCard = dom.pdfPagesCanvasList
-        ? dom.pdfPagesCanvasList.querySelector(`[data-pdf-page="${pageNum}"]`)
-        : null;
+    const entry = pdfSlotsCache[paket.filePdf];
+    if (entry && entry.slotEl && !dom.pdfMobileContainer.hidden) {
+      const targetCard = entry.slotEl.querySelector(`[data-pdf-page="${pageNum}"]`);
       if (targetCard) {
         targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
       }
-    } else if (dom.pdfNativeFrame) {
+    } else if (dom.pdfNativeFrame && !dom.pdfNativeFrame.hidden) {
       dom.pdfNativeFrame.src = `${paket.filePdf}#page=${pageNum}&view=FitH`;
     }
   }
 
   function renderPdfSection(paket) {
+    dom.html.classList.add("is-pdf-mode");
     dom.topicBadge.textContent = "MODUL RANGKUMAN UAS · PDF ASLI";
     const totalHal = pdfRenderedNumPages || paket.jumlahHalaman || 20;
     dom.questionCounter.textContent = `${totalHal} Halaman PDF`;
@@ -1009,19 +1085,7 @@
       dom.pdfDownloadBtn.setAttribute("download", downloadName);
     }
 
-    if (isRealHandheld) {
-      dom.pdfNativeFrame.hidden = true;
-      dom.pdfMobileContainer.hidden = false;
-      renderMobilePdfCanvases(filePdf);
-    } else {
-      dom.pdfMobileContainer.hidden = true;
-      dom.pdfNativeFrame.hidden = false;
-      const targetSrc = `${filePdf}#page=${activePdfPage}&view=FitH`;
-      if (dom.pdfNativeFrame.getAttribute("data-loaded-file") !== filePdf) {
-        dom.pdfNativeFrame.setAttribute("data-loaded-file", filePdf);
-        dom.pdfNativeFrame.src = targetSrc;
-      }
-    }
+    renderCachedPdfCanvases(filePdf, paket.jumlahHalaman);
   }
 
   function renderQuestionArea() {
@@ -1032,6 +1096,7 @@
       return;
     }
 
+    dom.html.classList.remove("is-pdf-mode");
     dom.pdfViewerWrap.hidden = true;
     dom.questionBody.hidden = false;
     dom.optionsHint.hidden = false;
