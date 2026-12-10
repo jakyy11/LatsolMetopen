@@ -2550,3 +2550,31 @@ const daftarPaket = {
     ]
   }
 };
+
+// ============================================================================
+// PAKET MATERI PDF: MateriV1 — Menampilkan File MateriV1.pdf Secara Langsung
+// ============================================================================
+daftarPaket.materi_v1 = {
+  nama: "MateriV1",
+  jenis: "pdf",
+  filePdf: "MateriV1.pdf",
+  namaUnduh: "Rangkuman_Lengkap_UAS_Metodologi_Penelitian.pdf",
+  deskripsi: "Modul Rangkuman Lengkap Persiapan UAS Metodologi Penelitian (File PDF · 20 Halaman + Cheat Sheet)",
+  daftarIsi: [
+    { halaman: 1,  judul: "Peta Kisi-Kisi & Proporsi UAS (50 Soal)" },
+    { halaman: 2,  judul: "Arti Nilai Sig. (p-value) & Aturan Emas" },
+    { halaman: 3,  judul: "Sub-CPMK 1.1 · Mean, Median, Modus & SD" },
+    { halaman: 5,  judul: "Sub-CPMK 1.1 · Histogram & Box-Plot" },
+    { halaman: 6,  judul: "Sub-CPMK 1.2 · Uji Normalitas (SW vs K-S)" },
+    { halaman: 7,  judul: "Sub-CPMK 1.3 · Homogenitas Levene & Linearitas" },
+    { halaman: 9,  judul: "Sub-CPMK 2.1 · Ketiga Jenis Uji-t (t-Test)" },
+    { halaman: 10, judul: "Sub-CPMK 2.2 · One-Way & Two-Way ANOVA" },
+    { halaman: 12, judul: "Sub-CPMK 2.2 · Pemilihan Uji Post-Hoc" },
+    { halaman: 13, judul: "Sub-CPMK 3.1 · Korelasi Pearson & Regresi" },
+    { halaman: 15, judul: "Sub-CPMK 4.1 · Miles-Huberman & Kualitatif" },
+    { halaman: 17, judul: "Sub-CPMK 5.1 · Penyajian Hasil vs Pembahasan" },
+    { halaman: 18, judul: "Sub-CPMK 5.2 · Kesimpulan, Implikasi & Saran" },
+    { halaman: 20, judul: "Cheat Sheet Kilat & 7 Jebakan UAS" }
+  ],
+  soal: []
+};

@@ -43,12 +43,22 @@
     drawerBackdrop: document.getElementById("drawerBackdrop"),
     sidebarDrawer: document.getElementById("sidebarDrawer"),
 
-    // Area Soal
+    // Area Soal & Penampil PDF
     topicBadge: document.getElementById("topicBadge"),
     shuffleActiveBadge: document.getElementById("shuffleActiveBadge"),
     examFinishedBadge: document.getElementById("examFinishedBadge"),
     questionCounter: document.getElementById("questionCounter"),
     questionBody: document.getElementById("questionBody"),
+    pdfViewerWrap: document.getElementById("pdfViewerWrap"),
+    pdfDocTitle: document.getElementById("pdfDocTitle"),
+    pdfPageStatus: document.getElementById("pdfPageStatus"),
+    pdfOpenNewTabBtn: document.getElementById("pdfOpenNewTabBtn"),
+    pdfDownloadBtn: document.getElementById("pdfDownloadBtn"),
+    pdfNativeFrame: document.getElementById("pdfNativeFrame"),
+    pdfMobileContainer: document.getElementById("pdfMobileContainer"),
+    pdfLoadingBanner: document.getElementById("pdfLoadingBanner"),
+    pdfPagesCanvasList: document.getElementById("pdfPagesCanvasList"),
+    optionsHint: document.getElementById("optionsHint"),
     optionsList: document.getElementById("optionsList"),
 
     // Pembahasan
@@ -60,6 +70,7 @@
     whyWrongList: document.getElementById("whyWrongList"),
 
     // Tombol Aksi Bawah Kartu
+    cardActions: document.getElementById("cardActions"),
     prevBtn: document.getElementById("prevBtn"),
     doubtBtn: document.getElementById("doubtBtn"),
     revealBtn: document.getElementById("revealBtn"),
@@ -69,14 +80,20 @@
     // Sidebar Kontrol
     packageSelector: document.getElementById("packageSelector"),
     packageDescription: document.getElementById("packageDescription"),
+    progressSection: document.getElementById("progressSection"),
     progressText: document.getElementById("progressText"),
     progressBarTrack: document.getElementById("progressBarTrack"),
     progressBarFill: document.getElementById("progressBarFill"),
+    controlsSection: document.getElementById("controlsSection"),
     autoKeyToggle: document.getElementById("autoKeyToggle"),
     shuffleBtn: document.getElementById("shuffleBtn"),
     shuffleBtnText: document.getElementById("shuffleBtnText"),
     restoreOrderBtn: document.getElementById("restoreOrderBtn"),
+    gridHeading: document.getElementById("gridHeading"),
     questionGrid: document.getElementById("questionGrid"),
+    quizLegend: document.getElementById("quizLegend"),
+    materiLegend: document.getElementById("materiLegend"),
+    sidebarFooter: document.getElementById("sidebarFooter"),
     finishBtn: document.getElementById("finishBtn"),
     resetSidebarBtn: document.getElementById("resetSidebarBtn"),
 
@@ -626,12 +643,17 @@
      Helper Data Soal Aktif
      ========================================================================== */
 
+  function isPdfPackage(paket) {
+    return Boolean(paket && paket.jenis === "pdf");
+  }
+
   function getActivePackage() {
     return daftarPaket[activePaketId];
   }
 
   function getCurrentQuestion() {
     const paket = getActivePackage();
+    if (isPdfPackage(paket)) return null;
     const origIdx = state.questionOrder[state.currentIndex] ?? 0;
     return paket.soal[origIdx];
   }
@@ -683,6 +705,28 @@
 
   function renderProgressAndControls() {
     const paket = getActivePackage();
+
+    if (isPdfPackage(paket)) {
+      const totalHalaman = pdfRenderedNumPages || 20;
+      dom.progressSection.hidden = true;
+      dom.controlsSection.hidden = true;
+      dom.sidebarFooter.hidden = true;
+      dom.quizLegend.hidden = true;
+      dom.materiLegend.hidden = true;
+      dom.gridHeading.textContent = "Daftar Isi Modul PDF";
+      dom.shuffleActiveBadge.hidden = true;
+      dom.examFinishedBadge.hidden = true;
+      dom.mobileProgressText.textContent = `Modul PDF · ${totalHalaman} Hal`;
+      return;
+    }
+
+    dom.progressSection.hidden = false;
+    dom.controlsSection.hidden = false;
+    dom.sidebarFooter.hidden = false;
+    dom.quizLegend.hidden = false;
+    dom.materiLegend.hidden = true;
+    dom.gridHeading.textContent = "Daftar Nomor Soal";
+
     const total = paket.soal.length;
     const answeredCount = paket.soal.reduce((acc, s) => {
       return acc + (state.answers[s.id] !== undefined ? 1 : 0);
@@ -716,6 +760,34 @@
   function renderQuestionGrid() {
     const paket = getActivePackage();
     dom.questionGrid.innerHTML = "";
+
+    if (isPdfPackage(paket)) {
+      dom.questionGrid.classList.add("is-materi-toc");
+      const tocItems = Array.isArray(paket.daftarIsi) ? paket.daftarIsi : [];
+      tocItems.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "materi-toc-btn" + (activePdfPage === item.halaman ? " is-current" : "");
+
+        const numSpan = document.createElement("span");
+        numSpan.className = "materi-toc-num";
+        numSpan.textContent = `H.${item.halaman}`;
+
+        const titleSpan = document.createElement("span");
+        titleSpan.className = "materi-toc-title";
+        titleSpan.textContent = item.judul;
+
+        btn.appendChild(numSpan);
+        btn.appendChild(titleSpan);
+        btn.addEventListener("click", () => {
+          jumpToPdfPage(item.halaman);
+        });
+        dom.questionGrid.appendChild(btn);
+      });
+      return;
+    }
+
+    dom.questionGrid.classList.remove("is-materi-toc");
 
     state.questionOrder.forEach((origQIdx, displayIdx) => {
       const soal = paket.soal[origQIdx];
@@ -783,8 +855,186 @@
     `;
   }
 
+  /* ==========================================================================
+     Penampil PDF Inline (Desktop Native Iframe + Mobile PDF.js Canvas Renderer)
+     ========================================================================== */
+  let activePdfPage = 1;
+  let loadedPdfFile = "";
+  let pdfRenderedNumPages = 0;
+  let pdfJsScriptPromise = null;
+
+  function ensurePdfJsLoaded() {
+    if (window.pdfjsLib) {
+      return Promise.resolve(window.pdfjsLib);
+    }
+    if (pdfJsScriptPromise) {
+      return pdfJsScriptPromise;
+    }
+
+    pdfJsScriptPromise = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+      script.onload = () => {
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          resolve(window.pdfjsLib);
+        } else {
+          reject(new Error("pdfjsLib gagal dimuat"));
+        }
+      };
+      script.onerror = () => reject(new Error("Gagal memuat PDF.js dari CDN"));
+      document.head.appendChild(script);
+    });
+
+    return pdfJsScriptPromise;
+  }
+
+  function renderMobilePdfCanvases(filePdf) {
+    if (!dom.pdfMobileContainer || !dom.pdfPagesCanvasList || !dom.pdfLoadingBanner) return;
+    if (loadedPdfFile === filePdf && dom.pdfPagesCanvasList.children.length > 0) {
+      return;
+    }
+
+    loadedPdfFile = filePdf;
+    dom.pdfPagesCanvasList.innerHTML = "";
+    dom.pdfLoadingBanner.hidden = false;
+    dom.pdfLoadingBanner.textContent = "Memuat halaman modul PDF, mohon tunggu sebentar...";
+
+    ensurePdfJsLoaded()
+      .then((pdfjsLib) => pdfjsLib.getDocument(filePdf).promise)
+      .then(async (pdfDoc) => {
+        if (loadedPdfFile !== filePdf) return;
+        pdfRenderedNumPages = pdfDoc.numPages;
+        if (dom.pdfPageStatus) {
+          dom.pdfPageStatus.textContent = `Dokumen PDF Asli · ${pdfDoc.numPages} Halaman`;
+        }
+        if (dom.questionCounter) {
+          dom.questionCounter.textContent = `${pdfDoc.numPages} Halaman PDF`;
+        }
+        if (dom.mobileProgressText) {
+          dom.mobileProgressText.textContent = `Modul PDF · ${pdfDoc.numPages} Hal`;
+        }
+
+        const containerWidth = Math.max(300, dom.pdfMobileContainer.clientWidth || 340);
+        const pixelRatio = Math.min(2, window.devicePixelRatio || 1.5);
+
+        for (let pageNum = 1; pageNum <= pdfDoc.numPages; pageNum++) {
+          if (loadedPdfFile !== filePdf) return;
+          const page = await pdfDoc.getPage(pageNum);
+          const unscaledViewport = page.getViewport({ scale: 1 });
+          const renderScale = (containerWidth / unscaledViewport.width) * pixelRatio;
+          const viewport = page.getViewport({ scale: renderScale });
+
+          const card = document.createElement("div");
+          card.className = "pdf-page-card";
+          card.setAttribute("data-pdf-page", String(pageNum));
+
+          const badge = document.createElement("span");
+          badge.className = "pdf-page-badge";
+          badge.textContent = `Hal ${pageNum} / ${pdfDoc.numPages}`;
+
+          const canvas = document.createElement("canvas");
+          canvas.className = "pdf-page-canvas";
+          canvas.width = Math.floor(viewport.width);
+          canvas.height = Math.floor(viewport.height);
+
+          card.appendChild(badge);
+          card.appendChild(canvas);
+          dom.pdfPagesCanvasList.appendChild(card);
+
+          const ctx = canvas.getContext("2d");
+          await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        }
+
+        dom.pdfLoadingBanner.hidden = true;
+      })
+      .catch(() => {
+        // Fallback jika offline/file:// lokal yang memblokir fetch PDF.js
+        dom.pdfLoadingBanner.innerHTML =
+          `Browser HP memerlukan tab baru untuk pratinjau file lokal. Silakan ketuk tombol <strong>&nearr; Buka Tab Penuh</strong> atau <strong>&darr; Unduh PDF</strong> di atas.`;
+        if (dom.pdfNativeFrame) {
+          dom.pdfNativeFrame.hidden = false;
+          dom.pdfNativeFrame.src = filePdf;
+        }
+      });
+  }
+
+  function jumpToPdfPage(pageNum) {
+    const paket = getActivePackage();
+    if (!isPdfPackage(paket)) return;
+    activePdfPage = pageNum;
+    renderQuestionGrid();
+
+    if (isRealHandheld) {
+      const targetCard = dom.pdfPagesCanvasList
+        ? dom.pdfPagesCanvasList.querySelector(`[data-pdf-page="${pageNum}"]`)
+        : null;
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    } else if (dom.pdfNativeFrame) {
+      dom.pdfNativeFrame.src = `${paket.filePdf}#page=${pageNum}&view=FitH`;
+    }
+  }
+
+  function renderPdfSection(paket) {
+    dom.topicBadge.textContent = "MODUL RANGKUMAN UAS · PDF ASLI";
+    dom.questionCounter.textContent = pdfRenderedNumPages ? `${pdfRenderedNumPages} Halaman PDF` : "20 Halaman PDF";
+
+    dom.questionBody.hidden = true;
+    dom.optionsHint.hidden = true;
+    dom.optionsList.hidden = true;
+    dom.explanationBox.hidden = true;
+    dom.cardActions.hidden = true;
+    dom.pdfViewerWrap.hidden = false;
+
+    const filePdf = paket.filePdf || "MateriV1.pdf";
+    const downloadName = paket.namaUnduh || filePdf;
+
+    if (dom.pdfDocTitle) {
+      dom.pdfDocTitle.textContent = paket.nama || "MateriV1";
+    }
+    if (dom.pdfPageStatus) {
+      dom.pdfPageStatus.textContent = paket.deskripsi || "Dokumen PDF Asli";
+    }
+    if (dom.pdfOpenNewTabBtn) {
+      dom.pdfOpenNewTabBtn.href = filePdf;
+    }
+    if (dom.pdfDownloadBtn) {
+      dom.pdfDownloadBtn.href = filePdf;
+      dom.pdfDownloadBtn.setAttribute("download", downloadName);
+    }
+
+    if (isRealHandheld) {
+      dom.pdfNativeFrame.hidden = true;
+      dom.pdfMobileContainer.hidden = false;
+      renderMobilePdfCanvases(filePdf);
+    } else {
+      dom.pdfMobileContainer.hidden = true;
+      dom.pdfNativeFrame.hidden = false;
+      const targetSrc = `${filePdf}#page=${activePdfPage}&view=FitH`;
+      if (dom.pdfNativeFrame.getAttribute("data-loaded-file") !== filePdf) {
+        dom.pdfNativeFrame.setAttribute("data-loaded-file", filePdf);
+        dom.pdfNativeFrame.src = targetSrc;
+      }
+    }
+  }
+
   function renderQuestionArea() {
     const paket = getActivePackage();
+
+    if (isPdfPackage(paket)) {
+      renderPdfSection(paket);
+      return;
+    }
+
+    dom.pdfViewerWrap.hidden = true;
+    dom.questionBody.hidden = false;
+    dom.optionsHint.hidden = false;
+    dom.optionsList.hidden = false;
+    dom.cardActions.hidden = false;
+
     const total = paket.soal.length;
     const soal = getCurrentQuestion();
     if (!soal) return;
@@ -1028,7 +1278,9 @@
   }
 
   function goToStep(delta) {
-    const total = getActivePackage().soal.length;
+    const paket = getActivePackage();
+    if (isPdfPackage(paket)) return;
+    const total = paket.soal.length;
     const nextIdx = state.currentIndex + delta;
     if (nextIdx < 0 || nextIdx >= total) return;
 

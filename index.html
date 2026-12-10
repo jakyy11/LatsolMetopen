@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=20261210a" />
+  <link rel="stylesheet" href="style.css?v=20261210c" />
 </head>
 <body>
   <!-- Astronomy & Aurora Borealis Sky Layer (Auto-Active di Dark Mode & White Mode) -->
@@ -110,8 +110,38 @@
           <!-- Diisi dinamis oleh app.js -->
         </div>
 
+        <!-- Penampil File PDF Asli (Aktif saat memilih paket jenis PDF seperti MateriV1) -->
+        <div id="pdfViewerWrap" class="pdf-viewer-wrap" hidden>
+          <div class="pdf-toolbar">
+            <div class="pdf-toolbar-info">
+              <span class="pdf-doc-icon" aria-hidden="true">📄</span>
+              <div>
+                <strong id="pdfDocTitle" class="pdf-doc-title">Modul Rangkuman Lengkap UAS Metopen</strong>
+                <span id="pdfPageStatus" class="pdf-page-status">Dokumen PDF Asli</span>
+              </div>
+            </div>
+            <div class="pdf-toolbar-actions">
+              <a id="pdfOpenNewTabBtn" href="MateriV1.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary pdf-action-btn">
+                <span>&nearr; Buka Tab Penuh</span>
+              </a>
+              <a id="pdfDownloadBtn" href="MateriV1.pdf" download="Rangkuman_Lengkap_UAS_Metodologi_Penelitian.pdf" class="btn btn-primary pdf-action-btn">
+                <span>&darr; Unduh PDF</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Penampil PDF Native Browser (Desktop / Local) -->
+          <iframe id="pdfNativeFrame" class="pdf-native-frame" title="Penampil Dokumen Materi PDF"></iframe>
+
+          <!-- Penampil Halaman PDF Inline Resolusi Tinggi (Khusus Browser HP Android/iOS agar PDF langsung tampil tanpa harus download) -->
+          <div id="pdfMobileContainer" class="pdf-mobile-container" hidden>
+            <div id="pdfLoadingBanner" class="pdf-loading-banner">Memuat halaman PDF...</div>
+            <div id="pdfPagesCanvasList" class="pdf-pages-canvas-list"></div>
+          </div>
+        </div>
+
         <!-- Petunjuk singkat pencoret opsi -->
-        <div class="options-hint">
+        <div id="optionsHint" class="options-hint">
           <span>Pilih satu jawaban terbaik. Gunakan ikon coret di kanan opsi untuk mengeliminasi pengecoh.</span>
         </div>
 
@@ -154,12 +184,19 @@
         </section>
 
         <!-- Tombol Aksi Bawah Kartu -->
-        <div class="card-actions">
+        <div id="cardActions" class="card-actions">
           <button type="button" id="prevBtn" class="btn btn-secondary nav-btn">
             <span>&larr; Sebelumnya</span>
           </button>
 
-          <div class="center-actions">
+          <div id="centerActions" class="center-actions">
+            <button type="button" id="markReadBtn" class="btn btn-mark-read" hidden aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+              <span id="markReadBtnText">Tandai Sudah Dipelajari</span>
+            </button>
+
             <button type="button" id="doubtBtn" class="btn btn-doubt" aria-pressed="false">
               <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
@@ -213,9 +250,9 @@
         </div>
 
         <!-- 2. Progress Bar Visual -->
-        <div class="sidebar-section">
+        <div id="progressSection" class="sidebar-section">
           <div class="progress-header">
-            <span class="sidebar-heading">Progres Pengerjaan</span>
+            <span id="progressHeading" class="sidebar-heading">Progres Pengerjaan</span>
             <span id="progressText" class="progress-count">0 / 50 dijawab</span>
           </div>
           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBarTrack">
@@ -224,7 +261,7 @@
         </div>
 
         <!-- 3. Kontrol Sesi: Toggle Kunci Otomatis & Acak Soal -->
-        <div class="sidebar-section controls-section">
+        <div id="controlsSection" class="sidebar-section controls-section">
           <label class="switch-row" for="autoKeyToggle">
             <span class="switch-info">
               <span class="switch-title">Kunci Otomatis</span>
@@ -253,16 +290,16 @@
           </div>
         </div>
 
-        <!-- 4. Grid Nomor Soal & Legenda -->
+        <!-- 4. Grid Nomor Soal / Daftar Isi Materi & Legenda -->
         <div class="sidebar-section">
           <div class="section-label-row">
-            <h2 class="sidebar-heading">Daftar Nomor Soal</h2>
+            <h2 id="gridHeading" class="sidebar-heading">Daftar Nomor Soal</h2>
           </div>
           <div id="questionGrid" class="question-grid" aria-label="Grid Navigasi Nomor Soal">
             <!-- Di-generate dinamis -->
           </div>
 
-          <div class="legend-grid" aria-label="Legenda Warna Indikator">
+          <div id="quizLegend" class="legend-grid" aria-label="Legenda Warna Indikator">
             <div class="legend-item">
               <span class="legend-dot dot-unanswered"></span>
               <span>Belum dijawab</span>
@@ -284,10 +321,21 @@
               <span>Salah</span>
             </div>
           </div>
+
+          <div id="materiLegend" class="legend-grid" hidden aria-label="Legenda Status Materi">
+            <div class="legend-item">
+              <span class="legend-dot dot-unanswered"></span>
+              <span>Belum ditandai</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot dot-correct"></span>
+              <span>Sudah dipelajari</span>
+            </div>
+          </div>
         </div>
 
         <!-- 5. Tombol Selesai & Rekap + Reset -->
-        <div class="sidebar-footer">
+        <div id="sidebarFooter" class="sidebar-footer">
           <button type="button" id="finishBtn" class="btn btn-finish">
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -388,7 +436,7 @@
     </div>
   </div>
 
-  <script src="soal.js?v=20261210a"></script>
-  <script src="app.js?v=20261210a"></script>
+  <script src="soal.js?v=20261210c"></script>
+  <script src="app.js?v=20261210c"></script>
 </body>
 </html>
