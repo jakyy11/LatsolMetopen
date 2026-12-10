@@ -690,6 +690,8 @@
       btn.addEventListener("click", () => {
         if (paketKey === activePaketId) return;
         activePaketId = paketKey;
+        activePdfPage = 1;
+        pdfRenderedNumPages = 0;
         state = loadPackageState(activePaketId);
         saveState();
         renderAll();
@@ -707,7 +709,7 @@
     const paket = getActivePackage();
 
     if (isPdfPackage(paket)) {
-      const totalHalaman = pdfRenderedNumPages || 20;
+      const totalHalaman = pdfRenderedNumPages || paket.jumlahHalaman || 20;
       dom.progressSection.hidden = true;
       dom.controlsSection.hidden = true;
       dom.sidebarFooter.hidden = true;
@@ -980,7 +982,8 @@
 
   function renderPdfSection(paket) {
     dom.topicBadge.textContent = "MODUL RANGKUMAN UAS · PDF ASLI";
-    dom.questionCounter.textContent = pdfRenderedNumPages ? `${pdfRenderedNumPages} Halaman PDF` : "20 Halaman PDF";
+    const totalHal = pdfRenderedNumPages || paket.jumlahHalaman || 20;
+    dom.questionCounter.textContent = `${totalHal} Halaman PDF`;
 
     dom.questionBody.hidden = true;
     dom.optionsHint.hidden = true;

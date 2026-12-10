@@ -2558,6 +2558,7 @@ daftarPaket.materi_v1 = {
   nama: "MateriV1",
   jenis: "pdf",
   filePdf: "MateriV1.pdf",
+  jumlahHalaman: 20,
   namaUnduh: "Rangkuman_Lengkap_UAS_Metodologi_Penelitian.pdf",
   deskripsi: "Modul Rangkuman Lengkap Persiapan UAS Metodologi Penelitian (File PDF · 20 Halaman + Cheat Sheet)",
   daftarIsi: [
@@ -2575,6 +2576,36 @@ daftarPaket.materi_v1 = {
     { halaman: 17, judul: "Sub-CPMK 5.1 · Penyajian Hasil vs Pembahasan" },
     { halaman: 18, judul: "Sub-CPMK 5.2 · Kesimpulan, Implikasi & Saran" },
     { halaman: 20, judul: "Cheat Sheet Kilat & 7 Jebakan UAS" }
+  ],
+  soal: []
+};
+
+// ============================================================================
+// PAKET MATERI PDF: MateriV2 — Menampilkan File MateriV2.pdf Secara Langsung
+// ============================================================================
+daftarPaket.materi_v2 = {
+  nama: "MateriV2",
+  jenis: "pdf",
+  filePdf: "MateriV2.pdf",
+  jumlahHalaman: 18,
+  namaUnduh: "Materi_UAS_Metopen_Lengkap_Kisi1-50.pdf",
+  deskripsi: "Modul Belajar Lengkap Persiapan UAS Metodologi Penelitian Kisi 1–50 (File PDF · 18 Halaman + Cheat Sheet)",
+  daftarIsi: [
+    { halaman: 1,  judul: "Peta Cakupan & Kunci Emas Nilai Sig." },
+    { halaman: 2,  judul: "Bab 1 · Mean, Modus & Median Data Tunggal" },
+    { halaman: 3,  judul: "Bab 1 · Standar Deviasi & Pemilihan Grafik" },
+    { halaman: 4,  judul: "Bab 1 · Kegunaan Boxplot (Diagram Kotak-Garis)" },
+    { halaman: 5,  judul: "Bab 2 · Uji Normalitas (Shapiro-Wilk vs K-S)" },
+    { halaman: 6,  judul: "Bab 2 · Homogenitas Levene & Linearitas" },
+    { halaman: 8,  judul: "Bab 3 · Ketiga Jenis Uji-t & Jebakan Pretest" },
+    { halaman: 9,  judul: "Bab 3 · One-Way & Two-Way ANOVA, Post-Hoc" },
+    { halaman: 11, judul: "Bab 4 · Korelasi Pearson & Regresi Linear" },
+    { halaman: 12, judul: "Bab 4 · Latihan Prediksi, R Square & Jebakan" },
+    { halaman: 13, judul: "Bab 5 · Miles & Huberman (Coding, Tema, Matriks)" },
+    { halaman: 14, judul: "Bab 5 · 5 Pendekatan Kualitatif Creswell" },
+    { halaman: 15, judul: "Bab 6 · Results, Discussion & Standar APA" },
+    { halaman: 16, judul: "Bab 6 · Kesimpulan, Implikasi, Saran & Null Result" },
+    { halaman: 18, judul: "Bonus · Cheat Sheet Keputusan Statistik" }
   ],
   soal: []
 };
